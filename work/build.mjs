@@ -33,6 +33,10 @@ html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, () => {
 const lobbyStyles = 'assets/lobbies.css';
 const files = {
   'index.html': html,
+  'black-bobber.html': fs.readFileSync(new URL('black-bobber.html', root), 'utf8'),
+  'assets/bobber-cover.svg': fs.readFileSync(new URL('assets/bobber-cover.svg', root), 'utf8'),
+  'assets/bobber-lobby.css': fs.readFileSync(new URL('assets/bobber-lobby.css', root), 'utf8'),
+  'games.html': fs.readFileSync(new URL('games.html', root), 'utf8'),
   [manifest.assets.css]: css,
   [manifest.assets.js]: js,
   [lobbyStyles]: fs.readFileSync(new URL(lobbyStyles, root), 'utf8'),
