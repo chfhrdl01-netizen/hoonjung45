@@ -6,3 +6,25 @@
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.bobber-arcade-card:hover{transform:translateY(-4px);box-shadow:5px 10px #37303c}}
 @media(max-width:980px){.bobber-arcade-card>img{object-position:56% 53%}.bb-text small{letter-spacing:.04em;font-size:11px}}
 @media(max-width:510px){.bobber-arcade-card{grid-template-columns:1fr}.bobber-arcade-card>img{width:100%;height:auto;max-height:192px}.bb-text{padding:16px 18px 18px;gap:6px}.bb-text b{margin-top:4px}}
+/* Fit the new card alongside the room on wide screens, without changing in-room visibility. */
+.game-lobbies:not(:has(.nunchi-panel)):has(>.bobber-arcade-card){grid-template-columns:minmax(0,1fr)}
+.bobber-arcade-card>img{max-height:none;height:auto;aspect-ratio:600/310;object-fit:cover}
+.bobber-arcade-card .bb-text b{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:43px;padding:10px 16px}
+.bobber-arcade-card .bb-text b:after{content:"→";font-size:1.35em;line-height:1}
+@media(min-width:511px) and (max-width:1199px){
+ .bobber-arcade-card{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1fr);align-items:center}
+ .bobber-arcade-card>img{height:100%;width:100%;min-height:0}
+ .bobber-arcade-card .bb-text{padding:clamp(14px,2vw,25px)}
+}
+@media(min-width:1200px){
+ .game-lobbies:not(:has(.nunchi-panel)):has(>.bobber-arcade-card){grid-template-columns:minmax(0,2.24fr) minmax(0,1fr);gap:clamp(18px,1.85vw,28px)}
+ .game-lobbies>#roomLobby.room-lobby{padding:clamp(20px,2vw,30px);gap:clamp(15px,1.4vw,21px)}
+ .game-lobbies #roomLobby.room-lobby .room-lobby-form{min-width:0;padding:clamp(15px,1.3vw,22px)}
+ .bobber-arcade-card>img{aspect-ratio:1.625;flex-shrink:0;border-bottom:2px solid #16161e}
+ .bobber-arcade-card .bb-text{flex:1;grid-template-rows:auto auto 1fr auto;margin:0;padding:clamp(22px,1.9vw,32px);gap:15px}
+ .bobber-arcade-card .bb-text small{align-self:start;letter-spacing:.14em}
+ .bobber-arcade-card .bb-text strong{font-size:clamp(30px,2.5vw,39px)}
+ .bobber-arcade-card .bb-text>span{font-size:17px;line-height:1.65}
+ .bobber-arcade-card .bb-text b{align-self:end;justify-self:stretch;font-size:17px;min-height:52px}
+}
+@media(max-width:510px){.bobber-arcade-card .bb-text b{justify-self:stretch}}
