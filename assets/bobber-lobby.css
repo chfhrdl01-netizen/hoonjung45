@@ -1,0 +1,8 @@
+.bobber-arcade-card{display:flex;flex-direction:column;align-self:stretch;overflow:hidden;min-width:0;border-radius:21px;background:#292733;color:#ffecd7;border:2px solid #36303a;box-shadow:5px 6px #37303c;text-decoration:none}
+.bobber-arcade-card>img{width:100%;height:auto;max-height:235px;object-fit:cover;object-position:55% 54%;display:block}.bb-text{display:grid;gap:8px;padding:clamp(16px,2vw,27px);margin-block:auto}
+.bb-text small{font:750 12px/1.2 ui-monospace,monospace;letter-spacing:.12em;color:#ffbf8d}.bb-text strong{font-size:clamp(23px,2.5vw,36px);line-height:1.2;letter-spacing:-.06em}.bb-text>span{color:#ddcfd0;font-size:15px;line-height:1.55;word-break:keep-all}.bb-text b{justify-self:start;border-radius:7px;background:#ffab73;color:#342831;padding:8px 16px;font-size:15px}.bobber-arcade-card:focus-visible{outline:3px solid #b45731;outline-offset:4px}.bobber-arcade-card:hover .bb-text b{background:#ffce9a}
+@media(max-width:980px){.bobber-arcade-card{display:grid;grid-template-columns:minmax(95px,34%) 1fr}.bobber-arcade-card>img{height:100%;max-height:none}.bb-text{padding:14px}.bb-text>span{font-size:14px}}
+.bobber-arcade-card{transition:transform .16s ease,box-shadow .16s ease}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.bobber-arcade-card:hover{transform:translateY(-4px);box-shadow:5px 10px #37303c}}
+@media(max-width:980px){.bobber-arcade-card>img{object-position:56% 53%}.bb-text small{letter-spacing:.04em;font-size:11px}}
+@media(max-width:510px){.bobber-arcade-card{grid-template-columns:1fr}.bobber-arcade-card>img{width:100%;height:auto;max-height:192px}.bb-text{padding:16px 18px 18px;gap:6px}.bb-text b{margin-top:4px}}
