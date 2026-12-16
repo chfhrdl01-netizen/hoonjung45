@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<meta name="theme-color" content="#100f18"><meta name="description" content="블랙 팻보이로 대구의 세 코스를 질주하세요. 실시간 1대1, 화면 분할, AI 대결로 겨루는 3D 레이싱.">
+<meta name="theme-color" content="#100f18"><meta name="description" content="블랙 팻보이로 4.2~5.4km의 세 코스와 14.4km 대구 종주를 달리세요. 실시간 1대1, 화면 분할, AI 대결로 겨루는 3D 레이싱.">
 <title>레드라인 · 블랙 바버 3D 레이스</title>
 <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCI+PHJlY3Qgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4IiByeD0iMTAiIGZpbGw9IiNmZjk1NTQiLz48ZyBmaWxsPSIjMWMxZDIyIj48cGF0aCBkPSJNNiAxM2gyMGwtMyA1SDl6TTExIDIxaDExbC0zIDVoLTV6Ii8+PHBhdGggZD0iTTI3IDExaDZsLTUgOWg0YzYgMCA4IDQgNiA5cy02IDgtMTEgOGMtNyAwLTEwLTUtNy0xMXptLjUgMTVhNCA0IDAgMSAwIDMuOCA2LjRjMi4yLTMuNS42LTYuNC0zLjgtNi40eiIvPjwvZz48L3N2Zz4K">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -175,7 +175,57 @@ h1{margin:clamp(14px,2vh,23px) 0 clamp(31px,6.4vh,78px) -.2vw;filter:drop-shadow
 }
 @media(max-height:370px) and (min-aspect-ratio:93/100){.hero{top:55%}.hero h1{margin:4px 0 11px}.modes .pair button{font-size:11px;gap:3px}}
 @media(max-height:600px) and (max-aspect-ratio:93/100){.hero{padding-top:60px}.hero .modes{bottom:13px}.hero h1{width:min(83vw,52vh)}}
-@media(max-width:365px){.modes .pair button{font-size:12px;gap:5px}.modes .pair svg{width:16px}.right{gap:5px}}</style>
+@media(max-width:365px){.modes .pair button{font-size:12px;gap:5px}.modes .pair svg{width:16px}.right{gap:5px}}
+
+/* Route selector */
+#courseBtn{min-height:41px;justify-content:flex-start;color:#fff5eb;background:#070c19a6;box-shadow:inset 0 0 0 1px #ffffff2b;gap:9px;padding:0 13px;font-size:clamp(13px,1.03vw,17px)}
+#courseBtn:hover{background:#272c40}
+#courseBtn svg:first-child{color:var(--hot);width:1.22em}#courseBtn svg:last-child{width:1em;color:#fef6e6a3}
+#chosen{margin-left:auto;font-weight:800;font-size:.96em;letter-spacing:-.012em;color:var(--cream)}
+#chosen i{font:italic 900 1.1em Arial;margin-left:.74em;color:var(--accent);letter-spacing:-.025em}
+#modal:has(.routePick) .panel{width:min(485px,100%);padding:clamp(16px,3.2vmin,30px)}
+#modal:has(.routePick) h2{margin:0 0 15px;font-size:clamp(22px,4.2vmin,32px)}
+#body:has(.routePick){gap:9px}
+#body .routePick{display:grid;grid-template-columns:min(24%,100px) 1fr auto;text-align:left;gap:13px;background:#0d1121;min-height:70px;overflow:hidden;padding:6px 14px 6px 6px;border-radius:7px;box-shadow:inset 0 0 0 1px #ffffff1c}
+#body .routePick[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent);background:#24273b}
+#body .routePick:hover{background:#333446}
+.routePick svg{width:100%;height:100%;min-height:52px;max-height:64px;border-radius:4px}
+.routePick span{display:grid;gap:4px;font-size:16px;font-weight:900}
+.routePick span em{font-size:10px;color:var(--accent);font-style:normal;padding-left:6px}
+.routePick small{color:#c4c4d2;letter-spacing:-.015em;font-size:11px;font-weight:600}
+.routePick b{font:italic 950 21px/1 Arial;color:var(--accent);letter-spacing:-.035em;text-align:right}
+.routePick b i{font-size:12px;letter-spacing:0}
+#body .routeNote{font-weight:580;font-size:13px;margin:4px 1px 0}
+#body .plan{padding:10px 12px;font-weight:800;display:flex;align-items:center;justify-content:space-between;background:#080f1de0;border-radius:4px;font-size:13px}
+.plan i{color:var(--mint);font:bold italic 16px Arial}
+.standing small i{display:block;color:var(--c);font:normal 700 10px Arial;letter-spacing:.03em;margin-top:3px}
+.ribbon .pin{position:absolute;background:#71ffe0;top:-2px;width:2px;height:8px}
+.ribbon .pin.past{background:#ffffff70}
+.ribbon .fill{position:absolute;inset:0;background:var(--mine);transform-origin:left center}
+.splitTime{position:absolute;top:calc(var(--inset) + clamp(90px,14cqmin,130px));left:50%;transform:translateX(-50%) skew(-9deg);display:flex;align-items:center;gap:10px;background:#061722e8;box-shadow:inset 3px 0 #5affda;color:#d2fff4;border-radius:3px;font-size:clamp(11px,1.72cqmin,16px);padding:6px 13px;font-weight:900;white-space:nowrap;letter-spacing:-.02em}
+.splitTime:empty{display:none}.splitTime b{color:#6fffe5;letter-spacing:0;font:italic 900 1em Arial}
+.zone{margin:3px auto 0;font:750 clamp(11px,1.65cqmin,15px) Arial,sans-serif;color:#fff8e5ae;text-shadow:0 2px 4px #000}
+#hud .roundName{font-variant-numeric:tabular-nums}
+@media(min-aspect-ratio:93/100) and (max-height:680px){.hero h1{margin:10px 0 21px}.hero .modes{gap:7px}#courseBtn{min-height:36px}}
+@media(max-height:560px) and (min-aspect-ratio:93/100){.hero h1{margin:6px 0 13px}#courseBtn{min-height:30px;padding:0 9px;font-size:11px;gap:5px}.track{display:none}}
+@media(max-width:480px){#courseBtn{min-height:38px;font-size:12px;gap:6px;padding:0 10px}#body .routePick{gap:9px;padding-right:9px;min-height:66px}.routePick b{font-size:18px}.routePick span{font-size:14px}.routePick small,.routePick b i{font-size:10px}.routePick span em{font-size:9px}}
+@media(max-width:365px),(max-height:370px){#courseBtn svg:first-child,.routePick span em{display:none}#body .routePick{gap:7px;grid-template-columns:20% 1fr auto}.routePick span{font-size:13px}.routePick b{font-size:16px}#courseBtn{padding-inline:7px}}
+@media(max-height:740px) and (max-aspect-ratio:93/100){.hero .modes{bottom:calc(var(--pad) + 4.4vh);gap:6px}.hero .modes .big{height:45px}.hero .modes .pair button{min-height:39px}#courseBtn{min-height:32px}.hero{padding-top:clamp(55px,10vh,78px)}}
+@media(max-height:600px) and (max-aspect-ratio:93/100){.hero .modes{bottom:11px}}
+@container (max-width:770px){.splitTime{top:101px;font-size:11px}.zone{font-size:10px}.view .call{top:32%}}
+@container (max-width:560px){.splitTime{top:119px}.view .racehint .row{font-size:10px}.zone{margin:3px 0}}
+@container (max-height:550px){.splitTime{top:auto;bottom:24%;font-size:11px;padding:4px 10px}.zone{display:none}.view .call{top:29%}}
+@container (max-height:400px){.splitTime{bottom:31%}.view .call{top:31%}}
+#body .routePick svg{stroke:none}
+#chosen i::before{content:" "}
+.splitTime{top:calc(var(--inset) + clamp(100px,15cqmin,126px))}
+@container(max-width:770px){.splitTime{top:116px}.view .roundName{font-size:10px}}
+@container(max-width:560px){.splitTime{top:130px}}
+@container(max-height:550px){.splitTime{top:auto}}
+@container(min-width:561px) and (max-width:710px){.view .racehint{width:53%}}
+@container(min-width:771px) and (max-width:959px){.view .racehint{width:41%}.view .roundName{font-size:12px}}
+@container(min-width:960px){.view .racehint{width:min(42%,465px)}}
+@container(max-height:550px) and (max-width:480px){.view .call{top:34%}}</style>
 </head>
 <body>
 <main id="app">
@@ -199,9 +249,12 @@ h1{margin:clamp(14px,2vh,23px) 0 clamp(31px,6.4vh,78px) -.2vw;filter:drop-shadow
       <button id="netBtn"><svg viewBox="0 0 24 24"><path d="M4 12h16M12 3a9 9 0 1 0 .01 0M12 3c-5 5-5 13 0 18m0-18c5 5 5 13 0 18"/></svg>온라인 1대1</button>
        <button id="splitBtn"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM12 5v14"/></svg>한 화면 2인</button>
    </div>
+   <button id="courseBtn" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24"><path d="M5 20V4m0 1q3-3 7-1t7 0v9q-3 2-7 0t-7 1"/></svg><span>코스 선택</span><b id="chosen"></b><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>
+   </button>
   </div>
  </div>
- <footer><div class="track"><svg viewBox="0 0 80 26"><path id="route" d="M2 17q5-15 18-8t16 6t13 0t18-3t11-6"/></svg><div><b>대구 야간 레이스</b><span>3 COURSES　 /　 2선승제</span></div></div>
+ <footer><div class="track"><svg viewBox="0 0 80 26"><path id="route" d="M2 17q5-15 18-8t16 6t13 0t18-3t11-6"/></svg><div><b id="format">대구 야간 레이스</b><span id="formatInfo">3 COURSES　 /　 2선승제</span></div></div>
  <div class="machine"><b>FAT BOY <i>//</i> BLACK</b><span>V-TWIN　/　BLACK BOBBER</span></div></footer>
 </div>
 <div id="hud" hidden>
@@ -221,23 +274,88 @@ h1{margin:clamp(14px,2vh,23px) 0 clamp(31px,6.4vh,78px) -.2vw;filter:drop-shadow
 </main>
 <script>
 'use strict';
+// Distances are measured along the centreline. A bend changes the heading in radians.
+const Tracks=(()=>{
+ const roads=[
+  {
+   name:'반월당 네온',len:4200,color:'#ff7547',parts:['네온대로','도심 고가','빛의 거리'],
+   bends:[[74,226,.59],[360,550,-.91],[586,758,.71],[898,1030,-.56],[1042,1206,.72],
+    [1240,1396,-.62],[1480,1728,-.92],[1810,1964,.77],[1968,2110,.64],[2250,2478,-.97],[2490,2684,.56],
+    [2842,3026,.87],[3036,3188,-.71],[3240,3460,-.86],[3616,3784,.69],[3798,3960,.58],[3968,4092,-.49]],
+   ramps:[[257,3.55],[804,-3.55],[1434,0],[1760,-3.55],[2168,3.55],[2730,0],[3200,3.55],[3532,-3.55],[4102,0]],
+   walls:[[348,-3.75],[631,0],[1102,-3.94],[1338,0],[1646,3.8],[1900,-3.7],[2080,0],[2376,3.8],[2610,-3.8],[3030,0],[3376,3.6],[3664,0],[3934,-3.6]],
+   tunnels:[[736,896],[2464,2696],[3424,3584]],bridges:[[1456,2368]],
+   skyline:[[1924,1,'wheel'],[2320,-1,'spire'],[3110,1,'spire']]
+  },
+  {
+   name:'금호강 브리지',len:4800,color:'#ffc565',parts:['노을대교','강변 공원','수평선'],
+   bends:[[38,208,-.72],[332,532,1.04],[548,744,-.88],[910,1070,.68],[1070,1210,-.61],
+    [1300,1532,.91],[1636,1936,.59],[1940,2188,-1.14],[2248,2416,-.61],[2450,2672,.96],[2832,3040,.74],
+    [3122,3298,-.7],[3416,3644,-.89],[3654,3804,.58],[3962,4230,.95],[4240,4404,-.68],[4436,4610,-.4]],
+   ramps:[[218,-3.55],[803,0],[1246,3.55],[1660,-3.55],[2202,-3.55],[2740,3.55],[3064,0],[3336,-3.55],[3862,3.55],[4668,0]],
+   walls:[[122,3.65],[536,3.8],[1003,0],[1380,-3.7],[1540,0],[1840,-3.7],[2088,3.6],[2382,0],[2584,-3.72],[2978,-3.75],[3232,3.65],[3586,0],[3772,-3.6],[4060,0],[4270,3.7],[4480,-3.64]],
+   tunnels:[[2032,2224],[2864,3048]],bridges:[[80,1144],[1288,1592],[2536,2840],[3248,4008],[4144,4904]],
+   skyline:[[880,1,'spire'],[1456,1,'wheel'],[3604,1,'wheel'],[4410,-1,'spire']]
+  },
+  {
+   name:'팔공산 터널',len:5400,color:'#62efff',parts:['빗속 터널','구름 능선','산길 내리막'],
+   bends:[[40,222,.89],[230,386,-.79],[500,702,.97],[742,910,-.93],[1030,1196,.83],
+    [1204,1430,-1.12],[1446,1614,-.61],[1648,1794,.86],[1860,2128,1.12],[2140,2332,-1.03],[2446,2642,-.91],[2648,2776,.59],
+    [2868,3110,1.19],[3132,3320,-.91],[3324,3500,-.68],[3654,3930,1.04],[3940,4126,-.89],[4236,4404,.74],[4410,4600,.58],[4610,4810,-1.01],[4914,5052,-.53],[5060,5224,.76]],
+   ramps:[[402,-3.55],[938,3.55],[1440,-3.55],[1818,0],[2368,-3.55],[2790,3.55],[3116,0],[3546,-3.55],[4156,3.55],[4824,-3.55],[5256,0]],
+   walls:[[199,0],[532,-3.6],[754,3.8],[1136,0],[1348,3.7],[1568,3.75],[1732,-3.65],[1984,0],[2254,3.64],[2532,3.7],[2724,-3.6],[2990,-3.6],[3264,0],[3390,3.7],[3750,-3.6],[3954,0],[4276,-3.6],[4506,-3.6],[4708,3.68],[4954,0],[5154,-3.6]],
+   tunnels:[[60,472],[600,1032],[1292,1696],[2208,2496],[3052,3408],[3676,4024],[4432,4636],[4896,5120]],bridges:[[1856,2160],[2536,2992],[4056,4360]],
+   skyline:[[2016,1,'spire'],[2810,-1,'spire'],[4230,1,'spire']]
+  }
+ ];
+ for(const r of roads){
+  r.jumps=r.ramps.map(([d,x])=>({d,x}));
+  r.blocks=r.walls.map(([d,x])=>({d,x}));
+ }
+ const starts=[0,roads[0].len,roads[0].len+roads[1].len];
+ const all={name:'대구 종주',len:roads.reduce((s,r)=>s+r.len,0),color:'#bc9bff',parts:roads.flatMap(r=>r.parts),tour:true};
+ all.bends=roads.flatMap((r,i)=>r.bends.map(([a,b,v])=>[starts[i]+a,starts[i]+b,v]));
+ for(const key of ['blocks','jumps'])all[key]=roads.flatMap((r,i)=>r[key].map(p=>({...p,d:starts[i]+p.d})));
+ const routes=roads.concat(all);
+ for(const [i,r] of routes.entries()){
+  r.checks=r.tour?roads.flatMap((v,k)=>[starts[k]+v.len/3,starts[k]+v.len*2/3,starts[k]+v.len]).slice(0,-1):[r.len/3,2*r.len/3];
+  r.skyline=r.tour?roads.flatMap((v,k)=>v.skyline.map(([d,...rest])=>[d+starts[k],...rest])):r.skyline;
+  r.km=(r.len/1000).toFixed(1)+' km';
+  r.id=i
+ }
+ function region(i,d){return i!==3?i:d<starts[1]?0:d<starts[2]?1:2}
+ function local(i,d){return i===3?d-starts[region(i,d)]:d}
+ function area(i,d){
+  const zone=region(i,d),z=local(i,d),r=roads[zone],tunnel=r.tunnels.some(([a,b])=>a<=z&&z<b);
+  const span=r.bridges.find(([a,b])=>a<=z&&z<b);
+  return {zone,z,tunnel,bridge:!!span,cable:span?z-span[0]:0}
+ }
+ function sector(i,d){let n=0;for(const mark of routes[i].checks){if(d<mark)break;n++}return n}
+ function grade(i,d){
+  const zone=region(i,d),x=local(i,d),f=(a,b)=>.5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,(x-a)/(b-a))));
+  // Zero slope at the joins allows the three courses to run as one ride.
+  if(zone===2)return 42*f(1000,2320)+24*f(2490,3340)-32*f(3420,4350)-34*f(4380,5280);
+  if(zone===1)return 9*f(80,680)-9*f(1090,1640)+14*f(3040,3780)-14*f(3920,4650);
+  return 17*f(1080,1510)-17*f(2160,2620)+8*f(3010,3380)-8*f(3540,4110)
+ }
+ return {routes,starts,region,local,area,sector,grade}
+})();
+'use strict';
 const Race=(()=>{
- const dt=1/90,len=1280,edge=6.57,LEFT=1,RIGHT=2,BRAKE=4,BOOST=8;
+ const dt=1/90,edge=6.57,LEFT=1,RIGHT=2,BRAKE=4,BOOST=8;
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mix=(a,b,t)=>a+(b-a)*t;
  const bends=[],apex=[],jumps=[],blocks=[];let stage=0;
- const routes=[
- {name:'반월당 네온',bends:[[74,226,.59],[360,550,-.91],[586,758,.71],[898,1030,-.56],[1042,1206,.72]],jumps:[{d:257,x:3.55},{d:804,x:-3.55}],blocks:[{d:348,x:-3.75},{d:631,x:0},{d:1102,x:-3.94}]},
- {name:'금호강 브리지',bends:[[38,208,-.72],[332,532,1.04],[548,744,-.88],[910,1070,.68],[1070,1210,-.61]],jumps:[{d:218,x:-3.55},{d:803,x:0}],blocks:[{d:122,x:3.65},{d:536,x:3.8},{d:1003,x:0}]},
- {name:'팔공산 터널',bends:[[40,222,.89],[230,386,-.79],[500,702,.97],[742,910,-.93],[1030,1196,.83]],jumps:[{d:402,x:-3.55},{d:938,x:3.55}],blocks:[{d:199,x:0},{d:532,x:-3.6},{d:754,x:3.8},{d:1136,x:0}]}];
+ const routes=Tracks.routes;
+ let len=routes[0].len,checks=routes[0].checks;
  function heading(d){let angle=0;for(const [s,e,r] of bends){if(d<=s)break;if(d>=e)angle+=r;else{angle+=r*(1-Math.cos(Math.PI*(d-s)/(e-s)))*.5;break}}return angle}
  const path=[];
  function course(n){stage=n;path.length=bends.length=apex.length=jumps.length=blocks.length=0;
- const route=routes[n];bends.push(...route.bends);jumps.push(...route.jumps);blocks.push(...route.blocks);
+ const route=routes[n];len=route.len;checks=route.checks;bends.push(...route.bends);jumps.push(...route.jumps);blocks.push(...route.blocks);
  bends.forEach(([a,b,r],id)=>apex.push({id,d:(a+b)*.5,x:Math.sign(r)*3.48,side:Math.sign(r),hard:Math.abs(r)>.81}));
  let X=0,Z=-512;
  for(let d=-512;d<=len+620;d++){
   const a=heading(d),k=(heading(d+1)-heading(d-1))*.5;
-  path.push({x:X,y:2.8*Math.sin(d*.013)+1.75*Math.sin(d*.025)+4.1*Math.sin(d*.006),z:Z,a,k});
+  path.push({x:X,y:2.8*Math.sin(d*.013)+1.75*Math.sin(d*.025)+4.1*Math.sin(d*.006)+Tracks.grade(n,d),z:Z,a,k});
   X+=Math.sin(a+k*.5);Z+=Math.cos(a+k*.5)
  }
  }
@@ -248,7 +366,7 @@ const Race=(()=>{
  }
  function at(d,x=0,y=0){const p=center(d);return [p.x+p.cos*x,p.y+y,p.z-p.sin*x]}
 
- function bike(i){return {d:0,x:i?1.48:-1.48,v:19,vx:0,lean:0,brake:0,n:66,turbo:0,draft:0,prev:0,done:0,pads:0,next:0,chain:0,hit:0,bump:0,flash:0,notice:'',number:0,launch:0,off:0,steer:0,top:0,lock:0,passes:0,slide:0,drifts:0,alt:0,vy:0,air:0,trick:0,jump:0,landing:0,miss:0,streak:0,gear:1,crush:0}}
+ function bike(i){return {d:0,x:i?1.48:-1.48,v:19,vx:0,lean:0,brake:0,n:66,turbo:0,draft:0,prev:0,done:0,pads:0,next:0,chain:0,hit:0,bump:0,flash:0,notice:'',number:0,launch:0,off:0,steer:0,top:0,lock:0,passes:0,slide:0,drifts:0,alt:0,vy:0,air:0,trick:0,jump:0,landing:0,miss:0,streak:0,gear:1,crush:0,gate:0,checkTime:0}}
  function match(){return {t:0,bikes:[bike(0),bike(1)],win:-1,grace:0,over:false,contact:0,lead:-1}}
  function note(b,msg,h=.73){b.notice=msg;b.flash=h;b.number++}
  function burst(b,sec,add,msg){b.v=Math.min(74,b.v+add);b.turbo=Math.min(1.72,Math.max(b.turbo,sec)+Math.min(.22,b.turbo*.27));if(msg)note(b,msg)}
@@ -323,6 +441,10 @@ const Race=(()=>{
     b.pads++;b.chain++;b.n=Math.min(100,b.n+20);burst(b,.53,3.2,b.chain>1?'코너 연속 ×'+b.chain:'코너 부스트')
    }else b.chain=0
   }
+  if(b.gate<checks.length&&b.d>=checks[b.gate]){
+   b.checkTime=clock+h*(checks[b.gate]-old)/(b.d-old);
+   b.gate++;b.n=Math.min(100,b.n+33);
+  }
   if(b.d>=len){b.done=clock+h*(len-old)/(b.d-old);b.d=len;b.brake=1;note(b,'FINISH',1.8)}
  }
  function step(m,inputs,h=dt){
@@ -349,8 +471,8 @@ const Race=(()=>{
   }
   if(a.done||b.done){
    m.grace+=h;m.win=a.done&&b.done?Math.abs(a.done-b.done)<.0005?2:a.done<b.done?0:1:a.done?0:1;
-   if((a.done&&b.done)||m.grace>=1.38)m.over=true
-  }else if(m.t>=72){m.win=Math.abs(a.d-b.d)<.05?2:a.d>b.d?0:1;m.over=true}
+   if((a.done&&b.done)||(m.grace>=3.5&&(!m.solo||a.done)))m.over=true
+  }else if(m.t>=len/12+6){m.win=Math.abs(a.d-b.d)<.05?2:a.d>b.d?0:1;m.over=true}
  }
  function bot(m,i=1,level=0){
   const b=m.bikes[i],r=m.bikes[1-i],p=apex[b.next],gap=r.d-b.d,k=center(b.d+13).k,s=b.d,pro=level===1;
@@ -358,22 +480,22 @@ const Race=(()=>{
   const aimPad=p&&p.d-s<(pro?83:57)&&(pro||(p.id+stage)%2===0);
   let target=aimPad?p.x:Math.sin(s*.015+stage)*1.31+(i?1:-1)*.57;
   if(gap>8&&gap<34&&!aimPad)target=r.x;
-  if(ramp&&(pro||ramp.d<600))target=ramp.x;
+  if(ramp&&(pro||gap>45||gap>-50&&jumps.indexOf(ramp)%3!==1))target=ramp.x;
   if(wall&&Math.abs(wall.x-target)<2.28)target=clamp(wall.x+(wall.x>0?-2.38:2.48),-5,5);
   if(gap>-1.9&&gap<8&&Math.abs(target-r.x)<1.23)target=clamp(r.x+(r.x>0?-2.2:2.2),-5,5);
   const dx=target-(b.x+b.vx*.142)+k*b.v*b.v*.019;
   let mask=dx<-.48?LEFT:dx>.48?RIGHT:0;
   const cap=pro?61:(Math.abs(k)>.0065?47.8:52.2);
   if(b.v>cap&&b.turbo<=0&&!b.air)mask|=BRAKE;
-  if((pro||stage>0)&&b.air>.24&&!b.trick)mask|=BOOST;
-  if(b.v>33&&b.n>=33&&!b.air&&!b.lock&&(s>len-139||pro&&Math.abs(k)<.004||!pro&&gap>7&&b.n>=60||!pro&&(s>399&&s<490||s>811&&s<850)))mask|=BOOST;
+  if((pro||stage>0||s>1280)&&b.air>.24&&!b.trick)mask|=BOOST;
+  if((pro||gap>-68)&&b.v>33&&b.n>=33&&!b.air&&!b.lock&&(s>len-139||pro&&Math.abs(k)<.004||!pro&&gap>7&&b.n>=60||!pro&&(s%1280>399&&s%1280<490||s%1280>811&&s%1280<850)))mask|=BOOST;
   return mask
  }
- return{dt,len,edge,LEFT,RIGHT,BRAKE,BOOST,clamp,mix,heading,center,at,bends,apex,jumps,blocks,routes,course,match,step,launch,bot,get stage(){return stage}}
+ return{dt,get len(){return len},get checks(){return checks},edge,LEFT,RIGHT,BRAKE,BOOST,clamp,mix,heading,center,at,bends,apex,jumps,blocks,routes,course,match,step,launch,bot,get stage(){return stage}}
 })();
 'use strict';
 const Wire=(()=>{
- const version='hj-apex6-',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+ const version='hj-long7-',alphabet='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
  const code=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>alphabet[n%32]).join('');
  const now=()=>performance.now();
  const valid=s=>typeof s==='string'&&s.length===6&&[...s].every(c=>alphabet.includes(c));
@@ -395,7 +517,7 @@ const Wire=(()=>{
   }).catch(e=>{loader=null;throw e});
   return loader
  }
- function open(host,room,events){
+ function open(host,room,events,course=0){
   if(!valid(room))throw new Error('room');
   let stopped=false,peer=null,dc=null,last=now(),timer,poll,bc=null,bcId=code()+code(),partner='',online=false,connected=false,ts=now(),nextPing=0,probes=0;
   let rtt=0,delayBest=Infinity,delta=0,localReady=false,remoteReady=false,round=0,phase='lobby',deadline=0,remoteMask=0,lastKey=0,heldBoost=0;
@@ -408,22 +530,24 @@ const Wire=(()=>{
   };
   function finish(){if(stopped)return;send(['bye']);stopped=true;clearInterval(poll);clearTimeout(timer);try{bc?.close()}catch{}try{dc?.close()}catch{}try{peer?.destroy()}catch{}}
   function fail(msg){if(stopped)return;finish();events.error(msg)}
-  function state(){if(!stopped)events.state({connected,online,room,host,localReady,remoteReady,phase,rtt,local:!!partner})}
+  function state(){if(!stopped)events.state({connected,online,room,host,localReady,remoteReady,phase,rtt,course,local:!!partner})}
   function start(){
    if(host&&localReady&&remoteReady&&phase==='lobby'&&probes){
     round++;phase='race';remoteReady=false;remoteMask=0;
     deadline=now()+3250+Math.min(800,rtt);
-    send(['start',round,deadline,rtt]);events.start(deadline,round)
+    send(['start',round,deadline,rtt,course]);events.start(deadline,round,course)
    }
   }
   function joined(){
    if(connected||stopped)return;
-   connected=true;last=now();state();send(['hi',room]);ping()
+   connected=true;last=now();state();send(['hi',room,course]);ping()
   }
   function ping(){if(!connected)return;send(['q',now()]);nextPing=now()+(probes<4?185:1200)}
   function recv(p){
    if(stopped||!Array.isArray(p)||typeof p[0]!=='string'||!connected)return;
    const t=now();last=t;
+   const validCourse=x=>Number.isInteger(x)&&x>=0&&x<Race.routes.length;
+   if(!host&&p[0]==='hi'&&p[1]===room&&validCourse(p[2])&&phase==='lobby'&&!round){course=p[2];state()}
    if(p[0]==='bye'){fail('상대가 방을 나갔습니다.');return}
    if(p[0]==='q'&&Number.isFinite(p[1]))send(['p',p[1],t]);
    if(p[0]==='p'&&Number.isFinite(p[1])&&Number.isFinite(p[2])){
@@ -436,10 +560,10 @@ const Wire=(()=>{
    if(p[0]==='ready'&&p[1]===round){
     remoteReady=true;state();start()
    }
-   if(p[0]==='start'&&!host&&localReady&&p[1]===round+1&&phase==='lobby'&&Number.isFinite(p[2])){
-    round=p[1];phase='race';remoteReady=false;deadline=probes?p[2]-delta:t+3250;
+   if(p[0]==='start'&&!host&&localReady&&p[1]===round+1&&phase==='lobby'&&Number.isFinite(p[2])&&validCourse(p[4])){
+    course=p[4];round=p[1];phase='race';remoteReady=false;deadline=probes?p[2]-delta:t+3250;
     if(deadline<t+1900||deadline>t+5200)deadline=t+3250;
-    events.start(deadline,round)
+    events.start(deadline,round,course)
    }
    if(phase!=='race'||p[1]!==round)return;
    if(host&&p[0]==='key'&&Number.isInteger(p[2])&&p[2]>=0&&p[2]<=15){
@@ -509,10 +633,10 @@ const Wire=(()=>{
    get ms(){return rtt}
   }
  }
- const fields='d x v vx lean brake n turbo draft done pads next chain hit bump flash number launch off steer top lock passes slide drifts alt vy air trick jump landing miss streak gear crush'.split(' ');
+ const fields='d x v vx lean brake n turbo draft done pads next chain hit bump flash number launch off steer top lock passes slide drifts alt vy air trick jump landing miss streak gear crush gate checkTime'.split(' ');
  function pack(m){return [m.t,m.win,m.grace,m.bikes.map(b=>[...fields.map(f=>Math.round(b[f]*10000)/10000),b.notice])]}
  function frameOK(p){
-  return Array.isArray(p)&&p.length===4&&Number.isFinite(p[0])&&p[0]>=0&&p[0]<170&&[-1,0,1,2].includes(p[1])&&Number.isFinite(p[2])&&Array.isArray(p[3])&&p[3].length===2&&p[3].every(v=>Array.isArray(v)&&v.length===fields.length+1&&fields.every((_,i)=>Number.isFinite(v[i])&&Math.abs(v[i])<10000)&&v[0]>=0&&v[0]<=Race.len+1&&Math.abs(v[1])<=7&&v[2]>=0&&v[2]<80&&typeof v[fields.length]==='string'&&v[fields.length].length<40)
+  return Array.isArray(p)&&p.length===4&&Number.isFinite(p[0])&&p[0]>=0&&p[0]<Race.len/12+11&&[-1,0,1,2].includes(p[1])&&Number.isFinite(p[2])&&Array.isArray(p[3])&&p[3].length===2&&p[3].every(v=>Array.isArray(v)&&v.length===fields.length+1&&fields.every((_,i)=>Number.isFinite(v[i])&&Math.abs(v[i])<15000)&&v[0]>=0&&v[0]<=Race.len+1&&Math.abs(v[1])<=7&&v[2]>=0&&v[2]<80&&Number.isInteger(v[fields.length-2])&&v[fields.length-2]>=0&&v[fields.length-2]<=Race.checks.length&&typeof v[fields.length]==='string'&&v[fields.length].length<40)
  }
  function read(p,over){const m=Race.match();m.t=p[0];m.win=p[1];m.grace=p[2];m.over=over;
   m.bikes.forEach((b,id)=>{fields.forEach((f,i)=>b[f]=p[3][id][i]);b.notice=p[3][id][fields.length]});return m}
@@ -535,8 +659,8 @@ function makeEngine(canvas){
   const u={p};for(const name of ['eye','front','up','rightV','fov','tm','tod','place','turn','pitch'])u[name]=gl.getUniformLocation(p,name);
   return u
  }
- const sky=program('attribute vec2 pos; varying vec2 uv;void main(){uv=pos;gl_Position=vec4(pos,0.,1.);}',"\nvarying vec2 uv;\nfloat hash1(vec2 p){return fract(sin(dot(p,vec2(41.73,27.31)))*43758.5453);}\nfloat value2(vec2 p){\n vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n return mix(mix(hash1(i),hash1(i+vec2(1.,0.)),f.x),mix(hash1(i+vec2(0.,1.)),hash1(i+1.),f.x),f.y);\n}\nfloat ridge(float a){return .56*value2(vec2(a,5.))+.25*value2(vec2(a*3.,7.))+.12*value2(vec2(a*7.,3.))+.07*value2(vec2(a*22.,4.));}\nvoid main(){\n vec3 ray=normalize(front+rightV*(uv.x*fov.x)+up*(uv.y*fov.y));\n float elev=ray.y,a=atan(ray.x,ray.z),x=a+tm*.0008;\n vec3 col=mix(vec3(1.,.69,.37),vec3(.94,.36,.37),smoothstep(-.03,.22,elev));\n col=mix(col,vec3(.29,.18,.38),smoothstep(.105,.49,elev));\n col=mix(col,vec3(.075,.114,.25),smoothstep(.37,.72,elev));\n float u=distance(ray,normalize(vec3(.38,.128,.94)));\n float v=distance(ray,normalize(vec3(1.,.149,-.495)));\n float disk=mix(u,v,smoothstep(.78,.92,front.x)*smoothstep(.0,.21,-front.z));\n float wisps=value2(vec2(x*4.,elev*27.))+value2(vec2(x*12.,elev*61.))*.37;\n col+=vec3(.26,.155,.086)*smoothstep(.77,1.28,wisps)*smoothstep(.04,.3,elev);\n col+=vec3(.32,.26,.095)*exp(-disk*5.8);\n float mask=smoothstep(.111,.113,elev)+step(.32,fract(elev*100.));\n col=mix(col,vec3(1.,.925,.625),(1.-smoothstep(.078,.08,disk))*min(1.,mask));\n float h1=ridge(a*4.+32.)*.151+.003,h2=ridge(a*6.+49.)*.098-.014;\n col=mix(col,vec3(.66,.342,.37)+.11*exp(-disk*4.),1.-smoothstep(h1-.001,h1,elev));\n col=mix(col,vec3(.32,.217,.32),1.-smoothstep(h2-.001,h2,elev));\n if(elev<-.018){\n  float wave=value2(vec2(a*32.,elev*320.+tm*1.5));\n  col=mix(vec3(.41,.26,.34),vec3(.075,.103,.19),smoothstep(.018,.275,-elev));\n  col+=vec3(1.,.43,.17)*exp(-abs(a-.39)*8.)*(.22+wave*.8);\n }\n col+=(hash1(gl_FragCoord.xy)-.5)*.015;\n\n if(tod<.5||tod>1.5){\n  float moon=min(distance(ray,normalize(vec3(.258,.26,1.))),distance(ray,normalize(vec3(1.,.257,-.4))));\n  vec3 haze=tod<.5?vec3(.876,.23,.268):vec3(.18,.507,.665);\n  vec3 night=mix(haze,vec3(.108,.092,.243),smoothstep(-.04,.25,elev));\n  night=mix(night,vec3(.014,.023,.073),smoothstep(.18,.56,elev));\n  float star=hash1(floor(vec2(a,elev)*298.));\n  night+=smoothstep(.997,.9999,star)*smoothstep(.2,.52,elev)*.72;\n  night+=vec3(.31,.284,.346)*exp(-moon*9.6);\n  night=mix(night,vec3(1.,.94,.804),1.-smoothstep(.055,.056,moon));\n  night+=vec3(.17,.105,.18)*smoothstep(.68,1.32,wisps);\n  night=mix(night,haze*.4+vec3(.066,.062,.132),1.-smoothstep(h1-.001,h1,elev));\n  night=mix(night,vec3(.092,.085,.153),1.-smoothstep(h2-.001,h2,elev));\n  col=night+vec3((hash1(gl_FragCoord.xy)-.5)*.012);\n }\n gl_FragColor=vec4(col,1.);\n}");
- const shape=program("\nattribute vec3 pos,normalV;\nattribute vec4 paint;\nuniform vec3 place;\nuniform vec4 turn;uniform vec2 pitch;\nvarying vec3 worldP,norm;\nvarying vec4 material;\nvec3 orient(vec3 p){\n p.yz=vec2(p.y*pitch.x+p.z*pitch.y,p.z*pitch.x-p.y*pitch.y);\n vec2 l=vec2(turn.z*p.x+turn.w*p.y,turn.z*p.y-turn.w*p.x);\n return vec3(l.x*turn.x+p.z*turn.y,l.y,p.z*turn.x-l.x*turn.y);\n}\nvoid main(){\n worldP=orient(pos)+place;\n norm=orient(normalV);material=paint;\n vec3 q=worldP-eye;\n float z=dot(front,q);\n gl_Position=vec4(dot(q,rightV)/fov.x,dot(q,up)/fov.y,z*1.000322-.166,z);\n}","\nvarying vec3 worldP,norm;\nvarying vec4 material;\nfloat hsh(vec2 p){vec3 p3=fract(p.xyx*vec3(.1031,.11369,.13787));p3+=dot(p3,p3.yzx+19.19);return fract((p3.x+p3.y)*p3.z);}\nvoid main(){\n vec3 rel=eye-worldP;float dist=length(rel);\n vec3 view=normalize(rel),n=normalize(norm);\n if(dot(n,view)<0.)n=-n;\n vec3 light=normalize(vec3(.42,.35,.96));\n float bright=max(.0,dot(n,light)),rim=pow(1.-clamp(dot(view,n),0.,1.),3.);\n vec3 base=material.rgb,col=base*(vec3(.64,.705,.87)+.21*n.y+vec3(.50,.295,.15)*bright);\n float mat=material.a;float wet=abs(tod-1.)>.5?1.:0.;\n if(mat>.5&&mat<1.5)col=base;\n if(mat>1.5&&mat<3.5){\n  vec3 r=reflect(-view,n);\n  vec3 env=mix(vec3(.04,.048,.077),vec3(1.,.59,.32),smoothstep(-.23,.015,r.y));\n  env=mix(env,vec3(.16,.22,.34),smoothstep(.03,.41,r.y));\n  env+=vec3(.89,.83,.79)*smoothstep(.78,.872,r.y);\n  float band=pow(max(0.,dot(r,normalize(vec3(-.32,.74,-.54)))),9.);\n  vec3 glint=vec3(1.,.64,.25)*pow(max(0.,dot(r,light)),50.);\n  if(wet>.5){\n   env=mix(vec3(.011,.02,.04),vec3(1.,.306,.103),smoothstep(-.18,.015,r.y));\n   env=mix(env,vec3(.141,.203,.458),smoothstep(.005,.25,r.y));\n   env+=vec3(.28,.7,.94)*smoothstep(.69,.92,r.y);\n   env+=vec3(.3,.65,.9)*pow(max(0.,dot(r,normalize(vec3(-.4,.12,.8)))),13.);\n   env+=vec3(1.,.176,.16)*pow(max(0.,dot(r,normalize(vec3(.45,.04,-.9)))),19.);\n  }\n  if(mat>2.5)col=col*.34+env*.78+band*.29+glint;\n  else col+=env*(.134+rim*.38)+band*.22+glint*.82;\n  col+=vec3(.45,.55,.72)*rim*.49;\n }\n if(mat>3.5&&mat<4.5){\n  float grain=hsh(floor(worldP.xz*54.));\n  float lane=hsh(floor(worldP.xz*vec2(3.5,.3)));\n  col=base*vec3(.87,.898,1.04)+(.043*grain+.025*lane-.027)*clamp(1.-dist/56.,0.,1.);\n  col+=vec3(.26,.14,.089)*pow(max(0.,dot(normalize(-view.xz),normalize(light.xz))),15.)*(.52+grain*.45)*smoothstep(.0,31.,dist);\n  col+=vec3(.107,.086,.105)*smoothstep(4.,95.,dist);\n }\n if(mat>4.5&&mat<5.5){\n  float side=abs(n.x)>.65?worldP.z:worldP.x;\n  vec2 g=vec2(side*.66,worldP.y*.35);\n  float lit=hsh(floor(g));\n  if(abs(n.y)<.63&&fract(g.x)<.53&&fract(g.y)<.41&&lit>.64)col+=lit>.94?vec3(.71,.38,.17):vec3(.22,.19,.22);\n }\n\n if(wet>.5){\n  if(mat>4.5&&mat<5.5){\n   float side=abs(n.x)>.64?worldP.z:worldP.x;\n   vec2 v=vec2(side*.545,worldP.y*.411);\n   float lit=hsh(floor(v)); float section=hsh(floor(vec2(side*.0625,worldP.y*.082)));\n   col=base*.31;\n   if(abs(n.y)<.55&&fract(v.x)<.72&&fract(v.y)<.43&&lit>.49){\n    col+=mix(vec3(.12,.33,.63),vec3(.964,.63,.34),step(.58,section))*(.14+lit*lit*.72);\n   }\n  }\n  if(mat>3.5&&mat<4.5){\n   float noise1=hsh(floor(worldP.xz*vec2(57.,146.))),swirl=hsh(floor(worldP.xz*vec2(7.,.56)));\n   float lightBand=pow(max(0.,cos(worldP.x*1.24+worldP.z*.214+swirl*.45)),10.);\n   float trail=pow(max(0.,sin(worldP.x*1.66-worldP.z*.34+.36*swirl)),12.);\n   vec2 r=normalize(-view.xz);\n   float lamp=pow(max(0.,dot(r,normalize(vec2(.24,1.)))),35.);\n   col=base*.48+vec3(.014,.014,.047);\n   col+=(.12+.65*noise1+.35*swirl)*(vec3(.045,.066,.112)+lightBand*vec3(.028,.2,.4)+trail*vec3(.427,.043,.021)+lamp*vec3(.078,.117,.159))*smoothstep(.0,8.,dist);\n   col+=vec3(.033,.047,.09)*smoothstep(2.,18.,dist);\n  }\n  if(mat<.5)col*=vec3(.79,.85,1.);\n }\n float fog=smoothstep(18.,310.,dist);\n vec3 haze=mix(vec3(.71,.395,.412),vec3(.86,.53,.41),max(.0,dot(-view,light)));\n if(wet>.5)haze=tod<.5?vec3(.254,.158,.315):vec3(.133,.247,.347);\n col=mix(col,haze,fog*.96);\n gl_FragColor=vec4(col,1.);\n}");
+ const sky=program('attribute vec2 pos; varying vec2 uv;void main(){uv=pos;gl_Position=vec4(pos,0.,1.);}',"\nvarying vec2 uv;\nfloat hash1(vec2 p){return fract(sin(dot(p,vec2(41.73,27.31)))*43758.5453);}\nfloat value2(vec2 p){\n vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);\n return mix(mix(hash1(i),hash1(i+vec2(1.,0.)),f.x),mix(hash1(i+vec2(0.,1.)),hash1(i+1.),f.x),f.y);\n}\nfloat ridge(float a){return .56*value2(vec2(a,5.))+.25*value2(vec2(a*3.,7.))+.12*value2(vec2(a*7.,3.))+.07*value2(vec2(a*22.,4.));}\nvoid main(){\n vec3 ray=normalize(front+rightV*(uv.x*fov.x)+up*(uv.y*fov.y));\n float elev=ray.y,a=atan(ray.x,ray.z),x=a+tm*.0008;\n vec3 col=mix(vec3(1.,.69,.37),vec3(.94,.36,.37),smoothstep(-.03,.22,elev));\n col=mix(col,vec3(.29,.18,.38),smoothstep(.105,.49,elev));\n col=mix(col,vec3(.075,.114,.25),smoothstep(.37,.72,elev));\n float u=distance(ray,normalize(vec3(.38,.128,.94)));\n float v=distance(ray,normalize(vec3(1.,.149,-.495)));\n float disk=mix(u,v,smoothstep(.78,.92,front.x)*smoothstep(.0,.21,-front.z));\n float wisps=value2(vec2(x*4.,elev*27.))+value2(vec2(x*12.,elev*61.))*.37;\n col+=vec3(.26,.155,.086)*smoothstep(.77,1.28,wisps)*smoothstep(.04,.3,elev);\n col+=vec3(.32,.26,.095)*exp(-disk*5.8);\n float mask=smoothstep(.111,.113,elev)+step(.32,fract(elev*100.));\n col=mix(col,vec3(1.,.925,.625),(1.-smoothstep(.078,.08,disk))*min(1.,mask));\n float h1=ridge(a*4.+32.)*.151+.003,h2=ridge(a*6.+49.)*.098-.014;\n col=mix(col,vec3(.66,.342,.37)+.11*exp(-disk*4.),1.-smoothstep(h1-.001,h1,elev));\n col=mix(col,vec3(.32,.217,.32),1.-smoothstep(h2-.001,h2,elev));\n if(elev<-.018){\n  float wave=value2(vec2(a*32.,elev*320.+tm*1.5));\n  col=mix(vec3(.41,.26,.34),vec3(.075,.103,.19),smoothstep(.018,.275,-elev));\n  col+=vec3(1.,.43,.17)*exp(-abs(a-.39)*8.)*(.22+wave*.8);\n }\n col+=(hash1(gl_FragCoord.xy)-.5)*.015;\n\n if(abs(tod-1.)>.002){\n  float moon=min(distance(ray,normalize(vec3(.258,.26,1.))),distance(ray,normalize(vec3(1.,.257,-.4))));\n  vec3 haze=tod<.5?vec3(.876,.23,.268):vec3(.18,.507,.665);\n  vec3 night=mix(haze,vec3(.108,.092,.243),smoothstep(-.04,.25,elev));\n  night=mix(night,vec3(.014,.023,.073),smoothstep(.18,.56,elev));\n  float star=hash1(floor(vec2(a,elev)*298.));\n  night+=smoothstep(.997,.9999,star)*smoothstep(.2,.52,elev)*.72;\n  night+=vec3(.31,.284,.346)*exp(-moon*9.6);\n  night=mix(night,vec3(1.,.94,.804),1.-smoothstep(.055,.056,moon));\n  night+=vec3(.17,.105,.18)*smoothstep(.68,1.32,wisps);\n  night=mix(night,haze*.4+vec3(.066,.062,.132),1.-smoothstep(h1-.001,h1,elev));\n  night=mix(night,vec3(.092,.085,.153),1.-smoothstep(h2-.001,h2,elev));\n  col=mix(col,night+vec3((hash1(gl_FragCoord.xy)-.5)*.012),smoothstep(0.,1.,abs(tod-1.)));\n }\n gl_FragColor=vec4(col,1.);\n}");
+ const shape=program("\nattribute vec3 pos,normalV;\nattribute vec4 paint;\nuniform vec3 place;\nuniform vec4 turn;uniform vec2 pitch;\nvarying vec3 worldP,norm;\nvarying vec4 material;\nvec3 orient(vec3 p){\n p.yz=vec2(p.y*pitch.x+p.z*pitch.y,p.z*pitch.x-p.y*pitch.y);\n vec2 l=vec2(turn.z*p.x+turn.w*p.y,turn.z*p.y-turn.w*p.x);\n return vec3(l.x*turn.x+p.z*turn.y,l.y,p.z*turn.x-l.x*turn.y);\n}\nvoid main(){\n worldP=orient(pos)+place;\n norm=orient(normalV);material=paint;\n vec3 q=worldP-eye;\n float z=dot(front,q);\n gl_Position=vec4(dot(q,rightV)/fov.x,dot(q,up)/fov.y,z*1.000322-.166,z);\n}","\nvarying vec3 worldP,norm;\nvarying vec4 material;\nfloat hsh(vec2 p){vec3 p3=fract(p.xyx*vec3(.1031,.11369,.13787));p3+=dot(p3,p3.yzx+19.19);return fract((p3.x+p3.y)*p3.z);}\nvoid main(){\n vec3 rel=eye-worldP;float dist=length(rel);\n vec3 view=normalize(rel),n=normalize(norm);\n if(dot(n,view)<0.)n=-n;\n vec3 light=normalize(vec3(.42,.35,.96));\n float bright=max(.0,dot(n,light)),rim=pow(1.-clamp(dot(view,n),0.,1.),3.);\n vec3 base=material.rgb,col=base*(vec3(.64,.705,.87)+.21*n.y+vec3(.50,.295,.15)*bright);\n float mat=material.a;float wet=smoothstep(0.,1.,abs(tod-1.));\n if(mat>.5&&mat<1.5)col=base;\n if(mat>1.5&&mat<3.5){\n  vec3 r=reflect(-view,n);\n  vec3 env=mix(vec3(.04,.048,.077),vec3(1.,.59,.32),smoothstep(-.23,.015,r.y));\n  env=mix(env,vec3(.16,.22,.34),smoothstep(.03,.41,r.y));\n  env+=vec3(.89,.83,.79)*smoothstep(.78,.872,r.y);\n  float band=pow(max(0.,dot(r,normalize(vec3(-.32,.74,-.54)))),9.);\n  vec3 glint=vec3(1.,.64,.25)*pow(max(0.,dot(r,light)),50.);\n  if(wet>.001){\n   vec3 baseEnv=env;\n   env=mix(vec3(.011,.02,.04),vec3(1.,.306,.103),smoothstep(-.18,.015,r.y));\n   env=mix(env,vec3(.141,.203,.458),smoothstep(.005,.25,r.y));\n   env+=vec3(.28,.7,.94)*smoothstep(.69,.92,r.y);\n   env+=vec3(.3,.65,.9)*pow(max(0.,dot(r,normalize(vec3(-.4,.12,.8)))),13.);\n   env+=vec3(1.,.176,.16)*pow(max(0.,dot(r,normalize(vec3(.45,.04,-.9)))),19.);\n   env=mix(baseEnv,env,wet);\n  }\n  if(mat>2.5)col=col*.34+env*.78+band*.29+glint;\n  else col+=env*(.134+rim*.38)+band*.22+glint*.82;\n  col+=vec3(.45,.55,.72)*rim*.49;\n }\n if(mat>3.5&&mat<4.5){\n  float grain=hsh(floor(worldP.xz*54.));\n  float lane=hsh(floor(worldP.xz*vec2(3.5,.3)));\n  col=base*vec3(.87,.898,1.04)+(.043*grain+.025*lane-.027)*clamp(1.-dist/56.,0.,1.);\n  col+=vec3(.26,.14,.089)*pow(max(0.,dot(normalize(-view.xz),normalize(light.xz))),15.)*(.52+grain*.45)*smoothstep(.0,31.,dist);\n  col+=vec3(.107,.086,.105)*smoothstep(4.,95.,dist);\n }\n if(mat>4.5&&mat<5.5){\n  float side=abs(n.x)>.65?worldP.z:worldP.x;\n  vec2 g=vec2(side*.66,worldP.y*.35);\n  float lit=hsh(floor(g));\n  if(abs(n.y)<.63&&fract(g.x)<.53&&fract(g.y)<.41&&lit>.64)col+=lit>.94?vec3(.71,.38,.17):vec3(.22,.19,.22);\n }\n\n vec3 dry=col;\n if(wet>.001){\n  if(mat>4.5&&mat<5.5){\n   float side=abs(n.x)>.64?worldP.z:worldP.x;\n   vec2 v=vec2(side*.545,worldP.y*.411);\n   float lit=hsh(floor(v)); float section=hsh(floor(vec2(side*.0625,worldP.y*.082)));\n   col=base*.31;\n   if(abs(n.y)<.55&&fract(v.x)<.72&&fract(v.y)<.43&&lit>.49){\n    col+=mix(vec3(.12,.33,.63),vec3(.964,.63,.34),step(.58,section))*(.14+lit*lit*.72);\n   }\n  }\n  if(mat>3.5&&mat<4.5){\n   float noise1=hsh(floor(worldP.xz*vec2(57.,146.))),swirl=hsh(floor(worldP.xz*vec2(7.,.56)));\n   float lightBand=pow(max(0.,cos(worldP.x*1.24+worldP.z*.214+swirl*.45)),10.);\n   float trail=pow(max(0.,sin(worldP.x*1.66-worldP.z*.34+.36*swirl)),12.);\n   vec2 r=normalize(-view.xz);\n   float lamp=pow(max(0.,dot(r,normalize(vec2(.24,1.)))),35.);\n   col=base*.48+vec3(.014,.014,.047);\n   col+=(.12+.65*noise1+.35*swirl)*(vec3(.045,.066,.112)+lightBand*vec3(.028,.2,.4)+trail*vec3(.427,.043,.021)+lamp*vec3(.078,.117,.159))*smoothstep(.0,8.,dist);\n   col+=vec3(.033,.047,.09)*smoothstep(2.,18.,dist);\n  }\n  if(mat<.5)col*=vec3(.79,.85,1.);\n }\n col=mix(dry,col,wet);\n float fog=smoothstep(18.,310.,dist);\n vec3 haze=mix(vec3(.71,.395,.412),vec3(.86,.53,.41),max(.0,dot(-view,light)));\n haze=mix(haze,tod<1.?vec3(.254,.158,.315):vec3(.133,.247,.347),wet);\n col=mix(col,haze,fog*.96);\n gl_FragColor=vec4(col,1.);\n}");
  function buffer(data){const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);return b}
  const fullscreen=buffer([-1,-1,3,-1,-1,3]);
  class Mesh{
@@ -596,7 +720,7 @@ function makeEngine(canvas){
   gl.vertexAttribPointer(0,3,gl.FLOAT,false,40,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,40,12);gl.vertexAttribPointer(2,4,gl.FLOAT,false,40,24);gl.drawArrays(gl.TRIANGLES,0,mesh.count)
  }
  function project(p){const rel=sub(p,eye),d=dot(rel,front);return d>.135?[.5+dot(rel,rightV)/(2*sx*d),.5-dot(rel,up)/(2*sy*d),d]:null}
- const engine={camera,draw,Mesh,project,time:0};return engine
+ const engine={camera,draw,Mesh,dispose:m=>gl.deleteBuffer(m.buffer),project,time:0};return engine
 }
 'use strict';
 function bikeModel(Mesh,id,solo=false){
@@ -766,15 +890,20 @@ function cockpit(Mesh,id){
 }
 'use strict';
 function buildRoad(G){
- const stage=Race.stage,{Mesh}=G,{at,center,len,apex}=Race,blocks=[],lights=[];let seed=89;
+ const course=Race.stage,{Mesh}=G,{at,center,len,apex,checks}=Race,route=Race.routes[course],pool=new Map();
+ // Seed by road segment. Split-screen views always see the same scenery, even far apart.
+ function chunk(start){
+ let seed=(start+1153)*7907; const lights=[];
  function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
- for(let start=-96;start<len+384;start+=96){
+
   const s=new Mesh(),end=start+96;
   const slab=(d,e,l,r,h,c,t=0)=>s.q(at(d,l,h),at(e,l,h),at(e,r,h),at(d,r,h),c,t,[0,1,0]);
   const wall=(d,e,x,b,h,c,t=0)=>s.q(at(d,x,b),at(d,x,h),at(e,x,h),at(e,x,b),c,t);
   function sign(d,x,y,w,h,c,t=0){s.q(at(d,x-w/2,y),at(d,x+w/2,y),at(d,x+w/2,y+h),at(d,x-w/2,y+h),c,t)}
   for(let d=start;d<end;d+=4){
-   const e=d+4,bridge=stage===1&&d>=80&&d<1144,tunnel=stage===2&&(d>=60&&d<472||d>598&&d<1032)||stage===0&&d>=736&&d<894,yaw=center(d).a;
+   const e=d+4,{zone:stage,z:km,bridge,tunnel,cable}=Tracks.area(course,d),yaw=center(d).a;
+   const sector=Tracks.sector(course,d),cool=stage===2?'79d7ff':stage===1?'ffc36b':'ff577b';
+   const tube=sector%3===0?'36c0d7':sector%3===1?'af72ff':'ff6446';
    slab(d,e,-7.6,7.6,0,tunnel?'171c27':bridge?'252a38':'282c35',4);
    if(d%12===0)for(let x of [-2.26,2.26])slab(d,e,x-.065,x+.065,.015,'ada9a3',1);
    for(let dir of [-1,1]){
@@ -794,34 +923,35 @@ function buildRoad(G){
      }
     }
     if(tunnel){
-     wall(d,e,7.62*dir,0,6.5,'252b39');wall(d,e,7.56*dir,1.46,1.63,'36c0d7',1);wall(d,e,7.56*dir,1.1,1.16,'fbb555',1);
-     if(d%8===0){s.box(at(d,7.61*dir,3),.38,6.4,.43,'292733',0,yaw);s.pipe(at(d,7.2*dir,5.46),at(d,5.42*dir,6.43),.098,'ffae62',1,5)}
+     wall(d,e,7.62*dir,0,6.5,'252b39');wall(d,e,7.56*dir,1.46,1.63,tube,1);wall(d,e,7.56*dir,1.1,1.16,cool,1);
+     if(d%8===0){s.box(at(d,7.61*dir,3),.38,6.4,.43,'292733',0,yaw);s.pipe(at(d,7.2*dir,5.46),at(d,5.42*dir,6.43),.098,tube,1,5)}
     }else if(d%24===0){
      const light=at(d,5.34*dir,6.38);
      s.pipe(at(d,7.84*dir,.12),at(d,7.84*dir,6.6),.079,'2e2d39',0,6,.044);s.pipe(at(d,7.84*dir,6.55),at(d,5.16*dir,6.48),.052,'353340',0,6);s.box(light,1.34,.105,.23,stage===1?'ffde99':'daf7ff',1,yaw);
      lights.push([d,light,stage===1?'255,171,76':'115,193,255'])
     }
     if(bridge){
-     const h=v=>1.46+12.4*Math.pow(((v-80)%152-76)/76,2);
-     s.pipe(at(d,8.3*dir,h(d)),at(e,8.3*dir,h(e)),.114,'f05731',1,5);
+     const h=v=>1.46+12.4*Math.pow(((cable+v-d)%152-76)/76,2);
+     const steel=stage===0?'473d66':stage===2?'364565':'c24f39',beam=stage===0?'b375ff':stage===2?'48dced':'f05731';
+     s.pipe(at(d,8.3*dir,h(d)),at(e,8.3*dir,h(e)),.114,beam,1,5);
      if(d%8===0)s.pipe(at(d,8.3*dir,.43),at(d,8.3*dir,h(d)),.042,'cf6953',0,4);
-     if((d-80)%152===0){
-      s.box(at(d,8.3*dir,4.1),1.34,22,1.8,'c24f39',0,yaw);
-      s.box(at(d,7.57*dir,7.56),.10,13.4,1.53,'ffab63',1,yaw);
-      s.pipe(at(d,8.3*dir,8.44),at(d,4.95*dir,12.16),.52,'aa3b31',0,6);
-      if(dir===1){s.box(at(d,0,12.36),16.6,1.2,1.32,'bc412d',0,yaw);s.box(at(d,0,11.74),14,.09,1.42,'ffb96d',1,yaw)}
+     if(cable%152===0){
+      s.box(at(d,8.3*dir,4.1),1.34,22,1.8,steel,0,yaw);
+      s.box(at(d,7.57*dir,7.56),.10,13.4,1.53,cool,1,yaw);
+      s.pipe(at(d,8.3*dir,8.44),at(d,4.95*dir,12.16),.52,steel,0,6);
+      if(dir===1){s.box(at(d,0,12.36),16.6,1.2,1.32,steel,0,yaw);s.box(at(d,0,11.74),14,.09,1.42,cool,1,yaw)}
      }
     }
     if(!tunnel&&(!bridge||dir===-1)&&d%24===0){
-     const x=(bridge?148:dir===1&&d<800?68:30)+rnd()*40,hh=7+rnd()*48,wide=9+rnd()*12,p=at(d,x*dir,0);
-     s.box([p[0],hh*.5-9,p[2]],wide,hh+7,wide*.81,['463d52','373548','2c3146','4f4353'][rnd()*4|0],5);
-     if(hh>28){s.box([p[0],hh-5.5,p[2]],wide+.12,.22,wide*.82,'ec805b',1);s.box([p[0],hh-4,p[2]],wide*.57,3,wide*.5,'463746')}
-     if(d%72===0){s.pipe([p[0],hh-4,p[2]],[p[0],hh+6,p[2]],.125,'27233e',0,5);s.box([p[0],hh+6,p[2]],.65,.64,.61,'ff462a',1)}
+     const x=(bridge?148:dir===1&&d<800?68:30)+rnd()*40,hh=7+rnd()*(stage===2?19:48),wide=9+rnd()*12,p=at(d,x*dir,0);
+     const floor=p[1]-(stage===2?17:0);s.box([p[0],floor+hh*.5-9,p[2]],wide,hh+7,wide*.81,['463d52','373548','2c3146','4f4353'][rnd()*4|0],5);
+     if(hh>28){s.box([p[0],floor+hh-5.5,p[2]],wide+.12,.22,wide*.82,'ec805b',1);s.box([p[0],floor+hh-4,p[2]],wide*.57,3,wide*.5,'463746')}
+     if(d%72===0){s.pipe([p[0],floor+hh-4,p[2]],[p[0],floor+hh+6,p[2]],.125,'27233e',0,5);s.box([p[0],floor+hh+6,p[2]],.65,.64,.61,'ff462a',1)}
     }
     if(!bridge&&!tunnel&&d%12===0){
      const q=(dx,y,z=0)=>at(d+z,dir*dx,y);
      if(stage===0){
-      const c=d%36===0?'ff4a2a':dir===1?'1ec4ec':'8658fa',h=7+rnd()*11;
+      const c=d%36===0?'ff4a2a':km>2700?(dir===1?'ff329a':'54ffd7'):dir===1?'1ec4ec':'8658fa',h=7+rnd()*11;
       const width=6+rnd()*5;
       s.box(q(16,h*.5,6),width,h+2,11.8,'343043',5,yaw);
       for(const y of [1.12,4.86,h-.15]){
@@ -857,6 +987,59 @@ function buildRoad(G){
     slab(d,e,-8,8,6.56,'191e2e');
     if(d%8===0){s.box(at(d,0,6.38),15.2,.34,.65,'1f1e32',0,yaw);s.box(at(d,0,6.18),11.6,.068,.34,'ffe8bd',1,yaw)}
    }
+   if(checks.includes(d)){
+    const no=checks.indexOf(d)+1,tint=no%3===0?'ffc060':'50ffe4';
+    for(let k of [-1,1]){
+     s.box(at(d,7.1*k,3.4),.54,6.8,.72,'132337',0,yaw);
+     sign(d-.39,k*7.1,.5,.28,5.5,tint,1);
+     lights.push([d,at(d,7.1*k,4.8),'58,252,197']);
+     for(let j=0;j<4;j++){
+      const star=(x,y)=>at(d-.28,k*(3+j*.87+x),5.92+y);
+      for(const a of [-1,1])s.q(star(.31,0),star(-.19,.52*a),star(.12,.52*a),star(.62,0),tint,1)
+     }
+    }
+    sign(d,0,5.08,14.96,1.72,'0b1925');sign(d-.1,0,5.08,14.96,.12,tint,1);
+    sign(d-.1,0,6.72,14.96,.08,tint,1);
+    const segment=[[0,1,.6,.095],[.3,.55,.1,.5],[.3,.05,.1,.45],[0,0,.6,.095],[-.3,.05,.1,.45],[-.3,.55,.1,.5],[0,.5,.6,.1]];
+    for(let i=0;i<2;i++){
+     for(const digit of ['012345','12','01643','01623','5612','05623','056423','012','0123456'][i?no:0]){
+      const [x,y,w,h]=segment[Number(digit)];sign(d-.13,(i?1:-1)*.52+x,5.39+y,w,h,tint,1)
+     }
+    }
+    for(const a of [-4,-2.5,-1,0])slab(d+a,d+a+.22,-6.89,6.89,.041,tint,1)
+   }
+   if(d===len-500){
+    for(const side of [-1,1]){
+     sign(d,6.97*side,.79,1.04,2.5,'ff5937',1);
+     for(let j=0;j<3;j++)sign(d-.025,6.97*side,1+j*.72,.89,.34,'fff1c9',1)
+    }
+   }
+   for(const [pos,side,type] of route.skyline)if(pos>=d&&pos<e){
+    const p=(x,y,z=0)=>at(d+z,(type==='wheel'?43:55)*side+x,y);
+    if(type==='wheel'){
+     // Illuminated rim, spokes, support truss and enclosed cabins.
+     const hub=p(0,23),ring=(a,r=22)=>p(Math.sin(a)*r,23+Math.cos(a)*r);
+     for(const k of [-1,1]){
+      s.pipe(p(12*k,-7),hub,1.13,'454865',0,6,.66);
+      s.pipe(p(12*k,-7,-.96),p(0,23,-.96),.23,cool,1,5)
+     }
+     for(let j=0;j<56;j++){
+      const a=j*Math.PI/28,b=(j+1)*Math.PI/28;
+      const color=['ff6a44','ffb741','6be1ff','ca7aff'][Math.floor(j/7)%4];
+      s.pipe(ring(a),ring(b),.43,color,1,4);
+      s.pipe(ring(a,20),ring(b,20),.14,'f6f7cf',1,4);
+      if(!(j%2))s.pipe(hub,ring(a),.115,j%4?color:'cda9ff',1,4);
+      if(!(j%4)){s.box(ring(a,23.2),2.32,2,2,'32263c',0,yaw);s.box(ring(a,23.2),2.41,1.03,2.12,color,1,yaw)}
+     }
+     s.ball(hub,2.4,2.4,2.4,cool,1,12,6)
+    }else{
+     s.pipe(p(0,-15),p(0,66),5.6,'343147',0,8,2.5);
+     for(let n=0;n<4;n++)s.pipe(p(0,53+n*3),p(0,55.7+n*3),n===3?6:9,n%2?cool:'20203a',n%2?1:0,10,n===3?4:9);
+     s.pipe(p(0,64),p(0,96),.81,'ff774e',1,6,.13);
+     s.ball(p(0,96),.95,.95,.95,'ffffe8',1,8,4)
+    }
+   }
+
    if([0,len].includes(d)){
     for(let i=0;i<24;i++)for(let j=0;j<3;j++)slab(d+j*.52,d+(j+1)*.52,-6.5+i*13/24,-6.5+(i+1)*13/24,.025,(i+j)%2?'dad4bf':'1d1b25',1);
     for(let k of [-1,1])s.box(at(d,k*7.11,3.77),.38,7.54,.51,'181b29',0,yaw);
@@ -912,14 +1095,29 @@ function buildRoad(G){
     slab(v,v+2,x-1.67,x+1.67,.032,'78232b',1)
    }
   }
-  blocks.push([start,s.finish()])
+  return {mesh:s.finish(),lights}
+ }
+ function windowFor(d){
+  const base=Math.floor(d/96)*96,blocks=[],lights=[];
+  // Allocate only the visible range plus two chunks for the mirror. Reuse for both riders.
+  for(let key=Math.max(-192,base-288);key<=Math.min(len+480,base+480);key+=96){
+   let part=pool.get(key);
+   if(part)pool.delete(key);else part=chunk(key);
+   pool.set(key,part);
+   blocks.push([key,part.mesh]);lights.push(...part.lights)
+  }
+  while(pool.size>20){
+   const key=pool.keys().next().value;G.dispose(pool.get(key).mesh);pool.delete(key)
+  }
+  return {blocks,lights}
  }
  const shadow=new Mesh(),boost=new Mesh(),brake=new Mesh();
  shadow.ball([0,.019,0],.445,.008,1.26,'090a12',0,18,4);
  for(let i=0;i<2;i++){let x=.236+i*.027,y=.274+i*.133,z=-1.25+i*.12;
   boost.pipe([x,y,z],[x,y-.03,z-.98],.058,'2de1ff',1,8,.002);boost.pipe([x,y,z-.01],[x,y,z-.68],.068,'fcf5be',1,8,.003)}
  brake.box([0,.693,-1.112],.27,.065,.015,'ff5039',1);
- return {blocks,lights,shadow:shadow.finish(),boost:boost.finish(),brake:brake.finish()}
+ const parts={shadow:shadow.finish(),boost:boost.finish(),brake:brake.finish()};
+ return {...parts,course,windowFor,close(){for(const p of pool.values())G.dispose(p.mesh);pool.clear();for(const p of Object.values(parts))G.dispose(p)}}
 }
 'use strict';
 function fallbackRide(L,m,id,W,H,t,menu=false){
@@ -964,9 +1162,9 @@ function fallbackRide(L,m,id,W,H,t,menu=false){
  for(let i=72;i>=0;i--){
   const d=near+i*3;if(d-b.d+camera<.7)continue;
   const band=(l,r,y,col)=>poly(col,proj(d,l,y),proj(d,r,y),proj(d+3,r,y),proj(d+3,l,y));
-  const out=proj(d,0),shade=(d/3)%2===0;
+  const {bridge,tunnel}=Tracks.area(Race.stage,d),out=proj(d,0),shade=(d/3)%2===0;
   band(-7.5,7.5,0,shade?'#30303d':'#2d2d39');
-  if(Race.stage===2&&(d>=60&&d<472||d>598&&d<1032)){
+  if(tunnel){
    const hf=proj(d,0,6)[1];rect('#161b2a',0,0,W,Math.max(0,hf));
    if(d%12===0)rect('#ffd799',out[0]-out[2]*5,hf,out[2]*10,out[2]*.08)
   }
@@ -974,13 +1172,13 @@ function fallbackRide(L,m,id,W,H,t,menu=false){
    if(d%12===0)band(2.24*k,2.36*k,0,'#cfc4bd');
    band(k*6.07,k*6.18,0,'#f7e0bd');band(k*6.27,k*6.9,0,shade?'#e54936':'#eadbc5');
    poly('#474150',proj(d,k*7,0),proj(d+3,k*7,0),proj(d+3,k*7,.64),proj(d,k*7,.64));
-   line(Race.stage===1&&d>80&&d<1144?'#56e5ef':'#ff9059',proj(d,k*7,.6),proj(d+3,k*7,.6),Math.max(1,out[2]*.06));
+   line(bridge?'#56e5ef':'#ff9059',proj(d,k*7,.6),proj(d+3,k*7,.6),Math.max(1,out[2]*.06));
    if(d%24===0){
     const a=proj(d,7.5*k,0),b=proj(d,7.5*k,6.1),c=proj(d,5.1*k,6.1);
     line('#221d2d',a,b,a[2]*.105);line('#342a39',b,c,a[2]*.12);line('#ffe2a2',c,proj(d,k*6.44,6.1),a[2]*.153);
     dot('#ffb86233',c[0],c[1],a[2]*.93)
    }
-   if(Race.stage===1&&d>80&&d<1144&&d%75===0){
+   if(bridge&&d%75===0){
     line('#ba4936',proj(d,8*k,0),proj(d,8*k,12),out[2]*.92);line('#cf5540',proj(d,8*k,11),proj(d,0,11),out[2]*.8)
    }
   }
@@ -996,6 +1194,10 @@ function fallbackRide(L,m,id,W,H,t,menu=false){
   const pad=Race.apex.find(g=>d>=g.d-11&&d<=g.d+2);
   if(pad){const x=pad.x;band(x-2,x+2,.02,'#ab592d');
    for(let k of [-1,1])poly('#ffd151',proj(d,x+k*1.85),proj(d+1.3,x),proj(d+2.6,x),proj(d+1.3,x+k*1.85))
+  }
+  if(Race.checks.some(z=>z>=d&&z<d+3)){
+   for(const k of [-1,1])line('#56ffdd',proj(d,7*k,0),proj(d,7*k,5.3),.23*out[2]);
+   line('#56ffdd',proj(d,7,5.3),proj(d,-7,5.3),.49*out[2]);band(-7,7,.055,'#56ffdd')
   }
   if(d===0||d===Race.len)for(let j=0;j<14;j++)for(let a=0;a<2;a++){
    let b=d+a*.88;
@@ -1029,11 +1231,11 @@ function fallbackRide(L,m,id,W,H,t,menu=false){
 }
 'use strict';
 function setupDisplay(canvas,layer){
- const {at,center,clamp,len,mix}=Race;
+ const {at,center,clamp,mix}=Race;
  const L=layer.getContext('2d'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- const roads=[];let first=false;
+ let first=false;
  let g=null,road,models,bars,previewImage=new Image();
- try{g=makeEngine(canvas);roads[0]=road=buildRoad(g);bars=[cockpit(g.Mesh,0),cockpit(g.Mesh,1)];models=[bikeModel(g.Mesh,0),bikeModel(g.Mesh,1)]}
+ try{g=makeEngine(canvas);road=buildRoad(g);bars=[cockpit(g.Mesh,0),cockpit(g.Mesh,1)];models=[bikeModel(g.Mesh,0),bikeModel(g.Mesh,1)]}
  catch(error){console.warn('Graphics fallback',error.message);g=null;canvas.hidden=true;previewImage.src=document.querySelector('#poster').src}
  let w=1,h=1,dpr=1,detail=1,slow=0;
  function resize(){
@@ -1075,11 +1277,50 @@ function setupDisplay(canvas,layer){
    const color=b.off?'#ff9531':'#ff4427',vi=L.createLinearGradient(0,0,w,0);vi.addColorStop(0,color+'96');vi.addColorStop(.21,'#ff510000');vi.addColorStop(.79,'#ff510000');vi.addColorStop(1,color+'96');L.fillStyle=vi;L.fillRect(0,0,w,h)
   }
  }
+ // A heading-up preview shows the next 300 m. The path is flattened only for this instrument.
+ function navigatorStrip(W,H,b,r,id){
+  if(H<358||W<330||b.done)return;
+  const size=clamp(Math.min(W*.147,H*.174),53,150);
+  const x0=Math.max(size*.64,Math.min(W,H)*.03+size*.48);
+  const baseY=Math.max(H*.08+69,96)+size*1.26,span=310;
+  if(baseY>H*.64)return;
+  const from=b.d-34,end=Math.min(Race.len,b.d+span),p=center(b.d);
+  const points=[];
+  for(let d=from;d<end;d+=6)points.push([d,center(d)]);
+  points.push([end,center(end)]);
+  const across=v=>(v.x-p.x)*p.cos-(v.z-p.z)*p.sin;
+  const width=Math.max(122,...points.map(([,q])=>Math.abs(across(q))));
+  const loc=(d,x=0,v=center(d))=>[x0+size*(.47*across(v)/width+x*.012),baseY-(d-b.d)*size*.00342];
+  L.save();L.lineJoin='round';L.lineCap='round';L.beginPath();
+  for(const [d,v] of points)L.lineTo(...loc(d,0,v));
+  const wide=Math.max(5,size*.07);
+  L.strokeStyle='#0a0e1dc7';L.lineWidth=wide+4;L.stroke();
+  L.strokeStyle='#dae8f6c9';L.lineWidth=wide;L.stroke();
+  for(const [pts,tint,w] of [[Race.apex,'#ffad33',.84],[Race.jumps,'#1ddfff',1.04],[Race.blocks,'#ff4240',.85]]){
+   for(const z of pts)if(z.d>b.d+4&&z.d<=end){
+    const [x,y]=loc(z.d,z.x);L.fillStyle='#101a2a';L.fillRect(x-wide*w/2-1,y-2.7,wide*w+2,5.4);
+    L.fillStyle=tint;L.fillRect(x-wide*w/2,y-1.84,wide*w,3.68)
+   }
+  }
+  for(const d of [...Race.checks,Race.len])if(d>b.d&&d<=end){
+   const [x,y]=loc(d);L.fillStyle=d===Race.len?'#fff3dc':'#62ffcf';L.fillRect(x-wide,y-2,wide*2,4)
+  }
+  const xy=loc(b.d,b.x),f=clamp(size*.058,5.6,9);
+  if(r.d>=from&&r.d<=end){
+   const [x,y]=loc(r.d,r.x);L.fillStyle=id?'#ff653d':'#25f1ff';L.beginPath();L.arc(x,y,f*.78,0,Math.PI*2);L.fill();L.lineWidth=1.5;L.strokeStyle='#111520';L.stroke()
+  }
+  const [x,y]=xy;poly(id?'#3bf5ff':'#ff622f',[[x,y-f*1.26],[x+f,y+f],[x,y+.6*f],[x-f,y+f]]);
+  L.strokeStyle='#210f1d';L.lineWidth=1.5;L.stroke();L.restore()
+ }
  function renderScene(view,m,id,mode,t,ai){
   const [xx,yy,W,H]=view,b=m.bikes[id],r=m.bikes[1-id],menu=mode==='menu',compact=W/H<.93;
   L.save();L.translate(xx,yy);L.beginPath();L.rect(0,0,W,H);L.clip();
-  if(!g){fallbackRide(L,m,id,W,H,t,menu);if(menu&&previewImage.complete&&previewImage.naturalWidth){const width=compact?W*.94:W*.57;L.drawImage(previewImage,compact?W*.04:W*.415,H*(compact?.38:.5)-width*(compact?.025:.19),width,width*.47)}if(!menu)speed(W,H,b,t);L.restore();return}
-  road=roads[Race.stage]||(roads[Race.stage]=buildRoad(g));g.tod=Race.stage;
+  if(!g){fallbackRide(L,m,id,W,H,t,menu);if(menu&&previewImage.complete&&previewImage.naturalWidth){const width=compact?W*.94:W*.57;L.drawImage(previewImage,compact?W*.04:W*.415,H*(compact?.38:.5)-width*(compact?.025:.19),width,width*.47)}if(!menu){speed(W,H,b,t);navigatorStrip(W,H,b,r,id)}L.restore();return}
+  if(road.course!==Race.stage){road.close();road=buildRoad(g)}
+  const {blocks,lights}=road.windowFor(menu?49:b.d);
+  const region=Tracks.area(Race.stage,b.d);
+  const fadeAt=x=>{const a=clamp(.5+(b.d-x)/460,0,1);return a*a*(3-2*a)};
+  g.tod=Race.stage===3?fadeAt(Tracks.starts[1])+fadeAt(Tracks.starts[2]):Race.stage;
   const isFP=first&&!menu,z0=menu?49:b.d,mid=menu?0:b.x,drama=!reduced&&!menu?clamp(b.turbo*2.9,0,1):0;
   const rising=q=>{const p=Race.jumps.find(v=>q.d>v.d-13&&q.d<v.d&&Math.abs(q.x-v.x)<2.2);return p?(q.d-p.d+13)*.053:0};
   let eye,look,angle,roll=0;
@@ -1108,8 +1349,8 @@ function setupDisplay(canvas,layer){
   }
   const sw=canvas.width/w,sh=canvas.height/h;
   g.time=t;g.camera([Math.round(xx*sw),Math.round((h-yy-H)*sh),Math.round(W*sw),Math.round(H*sh)],eye,look,angle,roll);
-  for(let [d,mesh] of road.blocks)if(d<z0+(menu?254:405)&&d>z0-(menu?280:122))g.draw(mesh);
-  for(const [d,p,color] of road.lights)if(Math.abs(d-z0)<182){
+  for(let [d,mesh] of blocks)if(d<z0+(menu?254:405)&&d>z0-(menu?280:122))g.draw(mesh);
+  for(const [d,p,color] of lights)if(Math.abs(d-z0)<182){
    const a=g.project(p);if(a&&a[0]>-.05&&a[0]<1.05&&a[1]>-.05&&a[1]<1.05)glow(a[0]*W,a[1]*H,Math.min(H*.145,H*1.05/a[2]),color,.61)
   }
   for(const i of (menu?[0]:[1-id,id])){
@@ -1162,7 +1403,7 @@ function setupDisplay(canvas,layer){
       else poly(fire?'#ffac36e8':bright?'#60f6ffe8':'#ead799b0',[[ox,oy],[ox+side*u*H*.015,oy+H*.018],[ox+side*1.65,oy-1]])
      }
     }
-    if(Race.stage===2&&!(b.d>=60&&b.d<472||b.d>598&&b.d<1032)){
+    if(region.zone===2&&!region.tunnel){
      L.strokeStyle='#b9d9ff38';L.lineWidth=.93;L.beginPath();
      for(let k=0;k<84;k++){let u=(k*.351+t*1.62)%1,x=((k*83.43)%W-W*.5)*(1+u*.63)+W*.5,y=u*H;
       L.moveTo(x,y);L.lineTo(x+(x-W*.5)*.058,y+H*.043)}
@@ -1178,7 +1419,7 @@ function setupDisplay(canvas,layer){
     const mw=Math.round(Math.min(W*.253,H*.366,292)),mh=Math.round(mw*.41),left=W-mw-Math.max(11,W*.027),top=Math.max(63,Math.min(111,H*.137));
     const target=at(r.d,r.x*.9+b.x*.1,.96),mirrorEye=at(b.d+2.37,b.x,1.49);
     g.camera([Math.round((xx+left)*sw),Math.round((h-yy-top-mh)*sh),Math.round(mw*sw),Math.round(mh*sh)],mirrorEye,target,Math.max(18,41-gap*1.12),0,true);
-    for(const [d,mesh] of road.blocks)if(d>r.d-189&&d<=b.d+4)g.draw(mesh);
+    for(const [d,mesh] of blocks)if(d>r.d-189&&d<=b.d+4)g.draw(mesh);
     const here=at(r.d,r.x,.036+r.alt),yaw=center(r.d).a+r.vx*.011;
     g.draw(road.shadow,here,yaw,0);g.draw(models[1-id],here,yaw,r.lean*.62);
     L.clearRect(left,top,mw,mh);
@@ -1194,7 +1435,7 @@ function setupDisplay(canvas,layer){
      text(ai?'ACE':'P'+(2-id),xx-dir*14,yy-21,12)
     }
    }
-   speed(W,H,b,t)
+   speed(W,H,b,t);navigatorStrip(W,H,b,r,id)
   }
   L.restore()
  }
@@ -1254,9 +1495,60 @@ function motorAudio(){
  return{init,toggle,tone,update,get on(){return wanted}}
 }
 'use strict';
+// Lightweight landscape illustrations for the course picker.
+function panorama(i){
+ const colors=[['#141439','#bf4579','#ff9762'],['#68396c','#ff795b','#ffcf76'],['#122349','#31688a','#9ef7f7'],['#171443','#7b4dc4','#ff7a74']][i];
+ const key='hue'+i;
+ let s='<svg aria-hidden="true" viewBox="0 0 126 72" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="'+key+'" x2="0" y2="1">'+colors.map((c,j)=>'<stop offset="'+j*.5+'" stop-color="'+c+'"/>').join('')+'</linearGradient></defs><path fill="url(#'+key+')" d="M0 0h126v72H0z"/>';
+ const path=(d,c)=>{s+='<path d="'+d+'" fill="'+c+'"/>'};
+ const line=(d,c,w=1)=>{s+='<path d="'+d+'" stroke-width="'+w+'" stroke="'+c+'" fill="none"/>'};
+ const disc=(x,y,r,c)=>{s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'};
+ const box=(x,y,w,h,c)=>{s+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'};
+ const sun=i===0?78:i===1?80:68;
+ disc(sun,23,20,'#fff3bd15');disc(sun,23,i===1?14:10,i===1?'#ffe9a5':'#fff1cf');
+ path('M0 25L22 33 34 26 56 38 78 29 89 33 117 17 126 27V49H0Z','#201b47aa');
+ if(i===0||i===3){
+  for(let j=0;j<20;j++){
+   const h=9+(j*43%17),x=j*7-4,y=49-h;
+   if(i===3&&x>54)break;
+   box(x,y,6,h,'#1c1637');
+   for(let k=0;k<6;k++)if((j*7+k*3)%5>0)box(x+1+(j+k)%2*2,y+1+k*3,2,1,k%2?'#8c90fb':'#ff9c56')
+  }
+  for(let [x,y] of [[11,11],[23,18],[34,4],[105,14],[116,6]]){
+   if(i===3&&x>54)break;
+   box(x,y,9,49-y,'#0d0f23');box(x,y+2,8,.8,x%2?'#ff536c':'#49f3ff');
+   box(x+1,y-5,1,5,'#0d1029');box(x+1,y-6,1,1,'#ffc067');
+   for(let k=1;k<5;k++)box(x+2,y+k*5,4,.6,'#fc7f7c')
+  }
+ }
+ if(i===2||i===3){
+  path(i===2?'M0 8L25 19 36 30 62 41 94 25 107 9 126 17V55H0Z':'M55 41L83 30 109 12 126 23V51H55Z','#151b38');
+  for(let j=0;j<24;j++){
+   const x=j*6,y=46-Math.abs(62-x)*.35;
+   if(i===3&&x<73)continue;
+   path('M'+x+' '+(y-j%8)+'l-5 16h10z','#0e1027')
+  }
+  if(i===2){disc(63,46,17,'#090f23');disc(63,46,14,'#8beafe');disc(63,46,13,'#141631');disc(63,46,9,'#ffb066');disc(63,46,8,'#070b17')}
+ }
+ if(i===1||i===3){
+  box(0,43,126,29,i===1?'#a84959':'#49265c');
+  for(let j=0;j<16;j++)box(j*17%118,44+j%8,7,.8,'#faae6f');
+  for(let [x,z] of [[14,38],[99,47]]){
+   box(x,48-z,3,z+10,'#491d3a');box(x+2,48-z,.66,z,'#ff975f');
+   for(let j=-4;j<=4;j++)line('M'+(x+1)+' '+(51-z)+'L'+(x+j*9)+' 42','#301533',.62)
+  }
+  box(0,41,126,3,'#171021')
+ }
+ path('M0 72L60 44H68L126 72Z','#101128');
+ line('M2 72L60 44M124 72L68 44',i===2?'#7cd9fe':'#ff764f',1.9);
+ line('M31 72L62 44M96 72L66 44','#bec3ed',.85);
+ line('M64 48V51M64 54V58M64 62V70','#ffeebe',1.6);
+ return s+'</svg>'
+}
+'use strict';
 (()=>{
  const $=id=>document.getElementById(id),q=(el,s)=>el.querySelector(s),set=(el,v)=>{if(el.textContent!==v)el.textContent=v};
- const {BRAKE,BOOST,LEFT,RIGHT,clamp,len,dt,apex}=Race;
+ const {BRAKE,BOOST,LEFT,RIGHT,clamp,dt,apex}=Race;
  const clock=()=>performance.now(),audio=motorAudio(),display=setupDisplay($('world'),$('layer'));
  const menu=$('menu'),hud=$('hud'),modal=$('modal'),body=$('body'),lights=$('lights');
  const views=[$('view0'),$('view1')],held=new Set(),touch=new Map(),masks=[0,0],lastSound=[0,0],touchButtons=[];
@@ -1268,6 +1560,72 @@ function motorAudio(){
  
  const names=i=>mode==='cpu'&&i===1?(level?'ACE PRO':'ACE'):'P'+(i+1);
  const time=v=>{const ticks=Math.round(v*100);return Math.floor(ticks/6000)+':'+(ticks%6000/100).toFixed(2).padStart(5,'0')};
+ const params=new URLSearchParams(location.search),routeParam=params.get('course');
+ let selected=routeParam==='tour'?3:['0','1','2','3'].includes(routeParam)?+routeParam:0;
+ let initial=selected,record=false;
+ const lastGate=[0,0],plans=Race.routes;
+ const format=i=>plans[i].tour?'단판 승부':'2선승제';
+ const timing=t=>{
+  const ms=Math.round(1000*t);
+  return Math.floor(ms/60000)+':'+String(Math.floor(ms/1000)%60).padStart(2,'0')+'.'+String(ms%1000).padStart(3,'0')
+ };
+ const keyFor=i=>'redline.best2.'+i;
+ const best=plans.map((r,i)=>{
+  try{const x=Number(localStorage.getItem(keyFor(i)));if(Number.isFinite(x)&&x>r.len/81&&x<r.len/12+10)return x}catch{}
+  return 0
+ });
+ function remember(i,t){
+  if(!t||t<plans[i].len/81||best[i]&&t>=best[i])return false;
+  best[i]=t;
+  try{localStorage.setItem(keyFor(i),String(t))}catch{}
+  return true
+ }
+ function startCourse(i){
+  selected=i;Race.course(i);
+  const route=plans[i];
+  $('chosen').style.setProperty('--accent',route.color);
+  $('chosen').innerHTML=route.name+' <i>'+route.km+'</i>';
+  set($('format'),route.tour?'대구 종주':'대구 레이스');
+  set($('formatInfo'),route.tour?'14.4 KM　 /　 단판 승부':'3 COURSES　 /　 2선승제');
+  const ps=Array.from({length:144},(_,j)=>Race.center(j*Race.len/143));
+  const xs=ps.map(p=>p.x),lo=Math.min(...xs),hi=Math.max(...xs);
+  $('route').setAttribute('d',ps.map((p,j)=>(j?'L':'M')+(2+76*j/143).toFixed(2)+' '+(22-18*(p.x-lo)/(hi-lo)).toFixed(2)).join(' '));
+  $('route').style.stroke=route.color
+ }
+ function choice(){
+  const lines=plans.map((r,i)=>{
+   const details=best[i]?'최고 '+timing(best[i]):['네온 도심 · 고가도로','노을 · 강변 질주','빗길 · 산악 코너','세 코스 연속 · 단판'][i];
+   return '<button class="routePick" id="r'+i+'" aria-pressed="'+(i===selected)+'" style="--accent:'+r.color+'">'+panorama(i)+
+   '<span><span style="display:block">'+r.name+(i===selected?'<em>선택</em>':'')+'</span><small>'+details+'</small></span><b>'+(r.len/1000).toFixed(1)+' <i>km</i></b></button>'
+  });
+  panel('routes','DAEGU  /  ROUTES','코스 선택',lines.join('')+
+   '<p class="routeNote">첫 코스를 고르면 다음 경기마다 맵이 바뀝니다. <b>대구 종주</b>는 세 코스를 쉬지 않고 달리는 단판이에요. 온라인에서는 방장이 선택합니다.</p>');
+  plans.forEach((r,i)=>on('r'+i,()=>{startCourse(i);dismiss()}))
+ }
+ function routeInfo(i){
+  const plan=plans[i];return '<span>'+plan.name+'　·　'+format(i)+'</span><i>'+plan.km+'</i>'
+ }
+ function preparePins(){
+  for(let i=0;i<2;i++){
+   lastGate[i]=0;const a=parts[i];
+   a.pins.innerHTML=Race.checks.map(d=>'<i class="pin" style="left:'+(d/Race.len*100)+'%"></i>').join('');
+   a.gate.replaceChildren()
+  }
+ }
+ function checkpoints(a,b,r,j){
+  if(b.gate!==lastGate[j]){
+   lastGate[j]=b.gate;
+   for(let i=0;i<a.pins.children.length;i++)a.pins.children[i].classList.toggle('past',i<b.gate);
+   if(b.gate){audio.tone(740,850,.16,.065,'sine');audio.tone(1090,1320,.2,.061,'sine',.11)}
+  }
+  if(b.gate&&!b.done&&m.t-b.checkTime<2.45&&phase==='running'){
+   const delta=r.gate===b.gate?b.checkTime-r.checkTime:null;
+   const comp=delta===null?'선두':Math.abs(delta)<.001?'동시 통과':Math.abs(delta).toFixed(2)+'초 '+(delta<0?'앞':'뒤');
+   const name=plans[round].parts[b.gate],label=name+'　'+comp+'　니트로 +33';
+   if(a.gate.textContent!==label)set(a.gate,label)
+  }else set(a.gate,'');
+  a.fill.style.transform='scaleX('+Math.min(1,b.d/Race.len)+')'
+ }
  function toast(s){clearTimeout(timer);set($('toast'),s);$('toast').hidden=false;timer=setTimeout(()=>$('toast').hidden=true,2300)}
  function panel(key,sub,title,html,canClose=true){
   dialog=key;set($('heading'),title);set($('section'),sub);body.innerHTML=html;$('close').hidden=!canClose;modal.hidden=false;
@@ -1283,9 +1641,9 @@ function motorAudio(){
  on('full',()=>{(document.fullscreenElement?document.exitFullscreen():$('app').requestFullscreen()).catch(()=>toast('전체 화면은 브라우저에서 지원할 때만 사용할 수 있어요.'))});
  function resetKeys(){pulses.fill(0);pressUntil.fill(0);direction.fill(0);held.clear();touch.clear();masks.fill(0);touchButtons.forEach(x=>x.el.classList.remove('on'));if(wire&&!wire.host&&phase==='running')wire.keys(0)}
  function exit(){
-  pausedAt=0;endAt=0;roomToken++;if(wire)wire.finish();wire=null;state=null;serverFrame=null;phase=mode='menu';id=0;Race.course(0);nextHeat=false;round=0;
+  pausedAt=0;endAt=0;roomToken++;if(wire)wire.finish();wire=null;state=null;serverFrame=null;phase=mode='menu';id=0;startCourse(selected);nextHeat=false;round=0;
   resetKeys();dismiss();menu.hidden=false;hud.hidden=true;lights.hidden=true;m=Race.match();audio.update(null,0);
-  try{if(new URL(location.href).searchParams.has('room'))history.replaceState(null,'',location.pathname)}catch{}
+  try{if(new URL(location.href).searchParams.has('room'))history.replaceState(null,'',location.pathname+'?v=redline-2')}catch{}
  }
  function close(){
   if(dialog==='pause'||dialog==='leave'){resume();return}
@@ -1295,7 +1653,7 @@ function motorAudio(){
  }
  on('close',close);modal.addEventListener('click',e=>{if(e.target===modal&&!$('close').hidden)close()});
  function help(){
-  panel('help','RIDER MANUAL','먼저 2승을 따세요',
+  panel('help','RIDER MANUAL',selected===3?'종주 단판 승부':'먼저 2승을 따세요',
    '<p>자동 가속으로 출발합니다. 숫자 1이 주황색으로 바뀌는 순간 부스트를 누르면 로켓 스타트!</p>'+
    '<div class="row"><b>1P　A / D</b><span>S 감속　W 부스트</span></div>'+
    '<div class="row"><b>2P　← / →</b><span>↓ 감속　↑ 부스트</span></div>'+
@@ -1303,9 +1661,10 @@ function motorAudio(){
    '<div class="rule"></div><p><b>코너</b>　노란 화살표를 밟으세요. 방향을 틀며 감속을 눌렀다가 ‘놓기’ 신호에 떼면 한 번 더 가속합니다.</p>'+
    '<p><b>추월</b>　상대 뒤에 붙어 니트로를 채우고 옆으로 빠져 부스트를 쓰세요. 빨간 장벽은 살짝 스칠 때 보너스가 붙어요.</p>'+
    '<p><b>점프</b>　하늘색 경사대에서 뛰어오른 다음 부스트를 가볍게 누르면 공중에서 무료로 가속합니다.</p>'+
+   '<p><b>체크포인트</b>　빛나는 게이트를 통과할 때마다 니트로 한 칸이 충전됩니다. 왼쪽 약도에서 다음 코너와 점프대 위치를 확인하세요.</p>'+
    '<button id="ok" class="primary">확인</button>');on('ok',dismiss)
  }
- on('manual',help);
+ on('manual',help);on('courseBtn',choice);
  function pov(){
   if(!display.hardware||dialog||mode==='menu'||phase==='finished')return;
   const yes=display.change();set($('camText'),yes?'1인칭':'3인칭');
@@ -1315,7 +1674,7 @@ function motorAudio(){
 
  function choose(){
   panel('choose','LOCAL DUEL','한 화면 2인',
-   '<p>같은 기기에서 각자 바이크 한 대를 조종합니다. 가속은 자동입니다.</p><div class="rule"></div>'+
+   '<div class="plan">'+routeInfo(selected)+'</div><p>같은 기기에서 각자 바이크 한 대를 조종합니다. 가속은 자동입니다.</p><div class="rule"></div>'+
    '<div class="row"><b style="color:var(--hot)">1P　A / D</b><span>S 감속　W 부스트</span></div>'+
    '<div class="row"><b>2P　← / →</b><span>↓ 감속　↑ 부스트</span></div>'+
    '<p>신호 1이 주황색으로 바뀌면 부스트를 눌러 출발하세요.</p><button id="two" class="primary">둘이 출발</button>');
@@ -1325,9 +1684,9 @@ function motorAudio(){
  function roomMenu(code='',error=''){
   roomToken++;if(wire)wire.finish();wire=null;state=null;
   panel('network','ONLINE DUEL','온라인 1대1',
-   '<button class="primary" id="make">방 만들기</button><div class="rule"></div>'+
+   '<div class="plan">'+routeInfo(selected)+'</div><button class="primary" id="make">방 만들기</button><div class="rule"></div>'+
    '<form id="join"><input id="code" aria-label="방 코드" placeholder="방 코드 6자리" maxlength="6" spellcheck="false" autocapitalize="characters" autocomplete="off" required><button>참가</button></form>'+
-   '<p id="detail" role="status"></p><p>각자 게임을 열고 같은 방에 입장하세요. 두 사람이 준비하면 동시에 출발합니다.</p>');
+   '<p id="detail" role="status"></p><p>참가하면 방장이 고른 코스로 달립니다. 두 사람이 준비하면 동시에 출발합니다.</p>');
   set($('detail'),error);$('detail').hidden=!error;$('code').value=Wire.valid(code)?code:'';
   $('code').oninput=()=>{$('code').value=$('code').value.toUpperCase().replace(/[^A-Z0-9]/g,'')};
   $('join').onsubmit=e=>{e.preventDefault();const code=$('code').value.toUpperCase().trim();
@@ -1345,6 +1704,9 @@ function motorAudio(){
   state=s;if(!['waiting','end','replay'].includes(dialog))return;
   if(dialog==='end'){if($('ready'))set($('ready'),s.remoteReady?'상대 준비 완료 · 재대결':'재대결');return}
   if(!$('ready'))return;
+  if($('onlinePlan')&&(s.host||s.connected)&&$('onlinePlan').dataset.route!==String(s.course)){
+   $('onlinePlan').innerHTML=routeInfo(s.course);$('onlinePlan').dataset.route=String(s.course)
+  }
   $('ready').disabled=!s.connected||s.localReady;
   set($('ready'),s.localReady?'준비 완료':s.connected?'준비하기':'연결 대기 중');
   set($('peer'),s.connected?(s.remoteReady?'상대 준비 완료':s.localReady?'상대가 준비하는 중입니다.':'연결 완료')+(s.local?' · 같은 기기':' · '+s.rtt+' ms'):
@@ -1356,20 +1718,20 @@ function motorAudio(){
   const here=location.protocol==='https:'&&location.hostname==='chfhrdl01-netizen.github.io'&&location.pathname.endsWith('/black-bobber.html');
   const canLink=here&&host;
   panel('waiting',host?'ONLINE  /  P1':'ONLINE  /  P2',host?'친구 초대':'방 참가',
-   '<input class="roomcode" id="room" readonly aria-label="내 방 코드"><div class="row"><span id="peer" role="status"></span></div>'+
-   '<p>좌우 방향키로 조향하고 ↓로 감속하세요. ↑ 또는 스페이스바로 부스트를 씁니다. 먼저 두 번 이기면 승리!</p>'+
+   '<div id="onlinePlan" class="plan">코스 확인 중</div><input class="roomcode" id="room" readonly aria-label="내 방 코드"><div class="row"><span id="peer" role="status"></span></div>'+
+   '<p>좌우 방향키로 조향하고 ↓로 감속하세요. ↑ 또는 스페이스바로 부스트를 씁니다. 체크포인트를 통과하면 니트로가 충전돼요.</p>'+
    (host?'<button id="copy">'+(canLink?'초대 링크 복사':'방 코드 복사')+'</button>':'')+
    '<button id="ready" class="primary" disabled>연결 대기 중</button>');
   $('room').value=code;$('room').onclick=()=>$('room').select();
   if(host)on('copy',async()=>{
-   const v=canLink?location.origin+location.pathname+'?room='+code:code;
+   const v=canLink?location.origin+location.pathname+'?v=redline-2&course='+(selected===3?'tour':selected)+'&room='+code:code;
    try{await navigator.clipboard.writeText(v);toast(canLink?'초대 링크를 복사했습니다.':'방 코드를 복사했습니다.')}
    catch{if($('room'))$('room').select();toast('선택된 방 코드를 복사해 주세요.')}
   });
   on('ready',()=>wire?.ready());
   wire=Wire.open(host,code,{
    state:syncRoom,error:msg=>{if(token===roomToken)roomError(msg)},
-   start:deadline=>{if(token===roomToken)play('net',0,host?0:1,deadline)},
+   start:(deadline,num,course)=>{if(token===roomToken)play('net',0,host?0:1,deadline,course)},
    launch:(d,late)=>{if(late<75&&m.t<.15)Race.launch(m.bikes[1],d)},
    frame:(packet,over,lag)=>{
     if(mode!=='net'||id!==1||phase==='finished')return;
@@ -1377,7 +1739,7 @@ function motorAudio(){
     serverFrame=f;frameAt=clock();frameLag=Math.min(120,lag*.5);
     if(over){m=f;finishRace(clock())}
    }
-  })
+  },selected)
  }
  function again(){
   if(!wire)return;
@@ -1398,11 +1760,11 @@ function motorAudio(){
  }
  function resume(){if(pausedAt){begin+=clock()-pausedAt;pausedAt=0;last=clock()}dismiss()}
  on('pause',pause);
- function play(kind,difficulty=0,who=0,deadline=clock()+3110){
-  if(!nextHeat){series=[0,0];historyRows=[];totals=[0,1].map(()=>({top:0,passes:0,pads:0,drifts:0,jumps:0}));round=0}
-  else round=(round+1)%3;
-  nextHeat=false;Race.course(round);
-  dismiss();resetKeys();pausedAt=0;mode=kind;id=who;level=difficulty;phase='count';m=Race.match();serverFrame=null;
+ function play(kind,difficulty=0,who=0,deadline=clock()+3110,firstCourse=selected){
+  if(!nextHeat){series=[0,0];historyRows=[];totals=[0,1].map(()=>({top:0,passes:0,pads:0,drifts:0,jumps:0}));initial=firstCourse;round=initial}
+  else round=initial===3?3:(round+1)%3;
+  nextHeat=false;Race.course(round);preparePins();record=false;
+  dismiss();resetKeys();pausedAt=0;mode=kind;id=who;level=difficulty;phase='count';m=Race.match();m.solo=mode==='cpu';serverFrame=null;
   begin=deadline;last=clock();lastHud=0;lastPacket=0;lastCount=4;lastMask=-1;endAt=0;accum=0;lastSound.fill(0);
   hud.hidden=false;menu.hidden=true;hud.classList.toggle('split',mode==='split');
   views[1].hidden=mode!=='split';lights.hidden=false;
@@ -1414,14 +1776,16 @@ function motorAudio(){
   if(phase==='finished')return;
   resetKeys();phase='finished';dismiss();endAt=t+1830;audio.update(null,0);
   if(m.win<2)series[m.win]++;
-  historyRows.push({winner:m.win,round,bikes:m.bikes.map(b=>({time:b.done,d:b.d}))});
+  const stamp=mode==='split'?Math.min(...m.bikes.map(b=>b.done||Infinity)):m.bikes[id].done;
+  record=Number.isFinite(stamp)&&remember(round,stamp);
+  historyRows.push({winner:m.win,round,record,bikes:m.bikes.map(b=>({time:b.done,d:b.d}))});
   m.bikes.forEach((b,i)=>{const a=totals[i];a.top=Math.max(a.top,b.top);a.passes+=b.passes;a.pads+=b.pads;a.drifts+=b.drifts;a.jumps+=b.jump});
-  nextHeat=series[0]<2&&series[1]<2;wire?.rematch();
+  nextHeat=initial!==3&&series[0]<2&&series[1]<2;wire?.rematch();
   const success=m.win===id||mode==='split',melody=success?[392,494,587,784]:[392,330,294,220];
   melody.forEach((f,i)=>audio.tone(f,f,.36,.13,'triangle',i*.095));
   lights.hidden=false;lights.classList.add('go');
   set(q(lights,'strong'),m.win===2?'DRAW':mode==='split'?names(m.win)+' WIN':success?'WIN':'LOSE');
-  set(q(lights,'span'),names(0)+'　'+series[0]+' – '+series[1]+'　'+names(1)+(nextHeat?'　　 다음 경기 곧 시작':'　　 최종 결과'));
+  set(q(lights,'span'),names(0)+'　'+series[0]+' – '+series[1]+'　'+names(1)+(record?'　 코스 최고 기록!':nextHeat?'　　 다음 경기 곧 시작':'　　 최종 결과'));
   drawHud()
  }
  function showResult(){
@@ -1432,11 +1796,11 @@ function motorAudio(){
    return
   }
   lights.hidden=true;
-  const winner=series[0]===2?0:1,me=totals[id],other=totals[1-id],title=mode==='split'?names(winner)+' 승리':winner===id?'최종 승리!':'다시 붙을까요?';
-  const stamp=b=>b.time?b.time.toFixed(3)+' s':Math.round(b.d)+' m';
-  const rows=historyRows.map(r=>'<div class="standing" style="--c:'+(r.winner===1?'var(--mint)':'var(--hot)')+'"><small>'+Race.routes[r.round].name+'</small><b class="'+(r.winner===0?'won':'')+'">'+stamp(r.bikes[0])+'</b><b class="'+(r.winner===1?'won':'')+'">'+stamp(r.bikes[1])+'</b></div>').join('');
+  const winner=series[0]===series[1]?2:series[0]>series[1]?0:1,me=totals[id],other=totals[1-id],title=winner===2?'무승부':mode==='split'?names(winner)+' 승리':winner===id?'최종 승리!':'다시 붙을까요?';
+  const stamp=b=>b.time?timing(b.time):Math.round(b.d)+' m';
+  const rows=historyRows.map(r=>'<div class="standing" style="--c:'+(r.winner===1?'var(--mint)':'var(--hot)')+'"><small>'+Race.routes[r.round].name+'<i>'+Race.routes[r.round].km+(r.record?' · BEST':'')+'</i></small><b class="'+(r.winner===0?'won':'')+'">'+stamp(r.bikes[0])+'</b><b class="'+(r.winner===1?'won':'')+'">'+stamp(r.bikes[1])+'</b></div>').join('');
   const rpm=Math.round(me.top*3.6);
-  panel('end','FINISH  /  BEST OF THREE',title,
+  panel('end',initial===3?'FINISH  /  14.4 KM':'FINISH  /  BEST OF THREE',title,
    '<div class="score"><b>'+names(0)+'</b><strong>'+series[0]+' <em>–</em> '+series[1]+'</strong><b>'+names(1)+'</b></div>'+rows+
    '<p>'+(mode==='split'?'최고 속도　P1 '+rpm+' · P2 '+Math.round(other.top*3.6)+' km/h':'최고 '+rpm+' km/h　·　추월 '+me.passes+'회　·　점프 '+me.jumps+'회')+'</p>'+
    '<button id="ready" class="primary">재대결</button>'+(mode==='cpu'?'<button id="hard">'+(level?'기본 AI와 달리기':'상급 AI에 도전')+'</button>':'')+'<button id="back">메인으로</button>',false);
@@ -1475,7 +1839,7 @@ function motorAudio(){
  $('world').addEventListener('webglcontextlost',e=>{e.preventDefault();pause();toast('그래픽 연결이 끊겼어요. 새로고침하면 다시 시작합니다.')});
  function buildHud(el,i){
   el.innerHTML='<div class="board"><div class="who"></div><div class="rank"><b>1</b><small> / 2</small></div><div class="gap"></div></div>'+
-  '<div class="racehint"><div class="row"><div class="clock"></div><div class="remain"></div></div><div class="ribbon"><i></i><b></b></div><div class="turn"></div></div>'+
+  '<div class="racehint"><div class="row"><div class="clock"></div><div class="remain"></div></div><div class="ribbon"><div class="fill"></div><div class="pins"></div><i></i><b></b></div><div class="turn"></div><div class="zone"></div></div><div class="splitTime"></div>'+
   '<div class="roundName"></div><div class="call"></div><div class="foot"><span></span>NITRO<div class="gauge"><div><i></i></div><div><i></i></div><div><i></i></div></div></div>'+
   '<div class="speedo"><small></small><strong></strong> <em>KM/H</em></div><div class="keys"></div>'+
   '<div class="controls"><div><button aria-label="왼쪽" class="steer">‹</button><button aria-label="오른쪽" class="steer">›</button></div><div><button>감속</button><button class="boost">부스트</button></div></div>';
@@ -1488,25 +1852,30 @@ function motorAudio(){
    };
    btn.onpointerup=btn.onpointercancel=btn.onlostpointercapture=e=>{if(touch.delete(e.pointerId))controls()}
   });
-  const x={};for(const name of ['.rank b','.gap','.clock','.remain','.ribbon i','.ribbon b','.turn','.call','.foot span','.speedo small','.speedo strong','.keys','.roundName'])x[name]=q(el,name);
+  const x={};for(const name of ['.rank b','.gap','.clock','.remain','.ribbon > i','.ribbon b','.turn','.call','.foot span','.speedo small','.speedo strong','.keys','.roundName'])x[name]=q(el,name);
+  x.pins=q(el,'.pins');x.fill=q(el,'.fill');x.gate=q(el,'.splitTime');x.zone=q(el,'.zone');
   x.gauge=el.querySelectorAll('.gauge i');return x
  }
  const parts=views.map(buildHud);
  function drawHud(){
+  const len=Race.len;
   for(let i=0;i<(mode==='split'?2:1);i++){
    const j=mode==='split'?i:id,b=m.bikes[j],r=m.bikes[1-j],a=parts[i],gap=b.d-r.d,p=apex[b.next],turn=p?.d-b.d;
    const place=b.done&&r.done?b.done<=r.done:gap>=0;
    set(a['.rank b'],Math.abs(gap)<.06&&!b.done?'–':place?'1':'2');
-   set(a['.gap'],b.done?time(b.done):Math.abs(gap)<.55?'나란히':Math.abs(gap).toFixed(Math.abs(gap)<20?1:0)+' m '+(gap>0?'앞':'뒤'));
+   set(a['.gap'],b.done?time(b.done):m.solo&&r.done?'AI 완주':Math.abs(gap)<.55?'나란히':Math.abs(gap).toFixed(Math.abs(gap)<20?1:0)+' m '+(gap>0?'앞':'뒤'));
    set(a['.clock'],time(b.done||m.t));set(a['.remain'],Math.max(0,Math.ceil(len-b.d)).toLocaleString('en-US')+' m');
-   a['.ribbon i'].style.left=r.d/len*100+'%';a['.ribbon b'].style.left=b.d/len*100+'%';
+   a['.ribbon > i'].style.left=r.d/len*100+'%';a['.ribbon b'].style.left=b.d/len*100+'%';
+   checkpoints(a,b,r,j);
+   const h=Tracks.region(round,b.d),sector=Tracks.sector(round,b.d),route=plans[round],lastStretch=len-b.d<=500;
+   set(a.zone,b.done||a.gate.textContent?'':lastStretch?'라스트 500 m':(sector+1)+' / '+route.parts.length+'　'+route.parts[sector]);
    const nearWall=Race.blocks.find(z=>z.d-b.d>0&&z.d-b.d<89&&Math.abs(z.x-b.x)<2.2);
    const ramp=Race.jumps.find(z=>z.d-b.d>0&&z.d-b.d<105),warn=!!nearWall;
-   set(a['.roundName'],'R'+(historyRows.length+(phase==='finished'?0:1))+'　'+Race.routes[round].name+'　 '+series[j]+' – '+series[1-j]);
+   set(a['.roundName'],route.tour?'종주　'+plans[h].name:'R'+(historyRows.length+(phase==='finished'?0:1))+'　'+route.name+'　 '+series[j]+' – '+series[1-j]);
    const dir=x=>x<b.x-1.6?'↖':x>b.x+1.6?'↗':'↑';
    a['.turn'].classList.toggle('hot',!!(warn||p&&turn<45));
    set(a['.turn'],b.done?'FINISH':b.air?(b.trick?'AIR BOOST':'공중 부스트!'):warn?((nearWall.x<=0?'↗':'↖')+'  빨간 장벽'):ramp?'점프 '+dir(ramp.x)+'  '+Math.ceil(ramp.d-b.d)+' m':p?(p.side>0?'우회전 ↗':'↖ 좌회전')+'　'+Math.round(turn)+' m':'체커기까지 직진');
-   const prompt=b.done&&m.grace>0&&!m.over?'FINISH':b.air&&!b.trick?'지금 부스트!':b.slide>=.68?'감속 놓기!':b.slide>.08?'슬라이드  '+Math.min(100,Math.round(b.slide/.68*100))+'%':b.flash>0?b.notice:b.off?'코스 안으로!':b.draft>.27?'슬립스트림':b.turbo>0?'BOOST':p&&turn<63?'노란 라인!':'';
+   const prompt=b.done&&m.grace>0&&!m.over?'FINISH':m.solo&&r.done&&m.grace<1.9?'개인 기록 도전!':b.air&&!b.trick?'지금 부스트!':b.slide>=.68?'감속 놓기!':b.slide>.08?'슬라이드  '+Math.min(100,Math.round(b.slide/.68*100))+'%':b.flash>0?b.notice:b.off?'코스 안으로!':b.draft>.27?'슬립스트림':b.turbo>0?'BOOST':p&&turn<63?'노란 라인!':'';
    set(a['.call'],phase!=='running'||m.t<.72?'':prompt);set(a['.foot span'],Math.floor(b.n)+'%');
    a.gauge.forEach((g,k)=>g.style.transform='scaleX('+clamp((b.n-k*33)/(k===2?34:33),0,1)+')');
    set(a['.speedo strong'],String(Math.round(b.v*3.6)));
@@ -1528,13 +1897,13 @@ function motorAudio(){
   const b=m.bikes[id],green=s<=.36;
   lights.classList.toggle('go',green);lights.hidden=false;
   set(q(lights,'strong'),n||'GO');
-  set(q(lights,'span'),n===0?'출발!':mode!=='split'&&b.launch!==0?(b.launch===1?'로켓 스타트!':'조금 빨랐어요'):green?'지금 부스트!':n===1?'주황색에 부스트!':mode==='split'?'1P　W　 /　 2P　↑':'R'+(historyRows.length+1)+'　'+Race.routes[round].name+'　 /　2선승');
+  set(q(lights,'span'),n===0?'출발!':mode!=='split'&&b.launch!==0?(b.launch===1?'로켓 스타트!':'조금 빨랐어요'):green?'지금 부스트!':n===1?'주황색에 부스트!':mode==='split'?'1P　W　 /　 2P　↑':(round===3?'':'R'+(historyRows.length+1)+'　')+Race.routes[round].name+'　 /　'+Race.routes[round].km);
   if(s<=0){phase='running';accum=clamp((t-begin)*.001,0,.10);last=t}
  }
  // The guest presents a short extrapolation of authoritative positions.
  function motion(t,elapsed){
   if(!serverFrame)return;
-  const a=serverFrame,lag=clamp((t-frameAt+frameLag)/1000,0,.095);
+  const len=Race.len,a=serverFrame,lag=clamp((t-frameAt+frameLag)/1000,0,.095);
   const f=1-Math.exp(-elapsed*32);
   for(let i=0;i<2;i++){
    const b=a.bikes[i],v=m.bikes[i],d=b.done?b.d:Math.min(len-.01,b.d+lag*b.v),x=b.x+lag*b.vx;
@@ -1582,9 +1951,7 @@ function motorAudio(){
   if(phase!=='finished')audio.update(m.bikes[id],t/1000);
   display.render(m,mode,id,t/1000,ms)
  }
- const ps=Array.from({length:70},(_,i)=>Race.center(i*len/69));
- const xs=ps.map(p=>p.x),lo=Math.min(...xs),hi=Math.max(...xs);
- $('route').setAttribute('d',ps.map((p,i)=>(i?'L':'M')+(2+76*i/69).toFixed(2)+' '+(22-18*(p.x-lo)/(hi-lo)).toFixed(2)).join(' '));
+ startCourse(selected);
  const invite=new URLSearchParams(location.search).get('room')?.toUpperCase();
  if(invite&&Wire.valid(invite))roomMenu(invite);
  display.render(m,'menu',0,0,16);requestAnimationFrame(loop)
